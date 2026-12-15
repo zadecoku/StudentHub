@@ -1,0 +1,7 @@
+# Keep repository text files with LF endings, including on Windows.
+# Shell scripts must stay LF because they run inside Linux containers.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.woff2 binary
+*.png binary
+*.mo binary

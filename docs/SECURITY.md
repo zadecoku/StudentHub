@@ -2,6 +2,26 @@
 
 This document defines security controls and roles. Personal data handling is in [PRIVACY.md](PRIVACY.md), and content rules are in [MODERATION.md](MODERATION.md). These controls are planned and not yet implemented.
 
+## Implementation status
+
+| Control | State after Phase 1 |
+|---|---|
+| CSRF protection | Enabled; custom expiry page |
+| Content security policy and Permissions-Policy | Enabled on every response (ADR-022) |
+| Clickjacking, MIME sniffing, referrer and opener headers | Enabled |
+| Host validation | Explicit allowed hosts; production refuses wildcards |
+| Cookies | `HttpOnly` and `SameSite=Lax`; `Secure` in production |
+| HTTPS and HSTS | Production settings only; preload deferred (DD-15) |
+| Password storage | Argon2id first; validators set (length provisional, PV-04) |
+| Production safeguards | Refuses missing or insecure critical settings (DEPLOYMENT.md) |
+| Secrets | Environment only; `.env` excluded from Git; scanned with gitleaks |
+| Dependencies | Locked with hashes; audited with pip-audit |
+| Database access | Restricted application role (ADR-024) |
+| Django Admin | Development only, until two-factor authentication (FR-ACC-09) |
+| Logging | Console logs without request bodies; health failures logged without connection details |
+| Synthetic data | Fixtures use `example.com` addresses only |
+| Rate limiting, two-factor authentication, uploads | Not yet built; Phases 2 and 4 |
+
 ## What we protect against
 
 | Threat | Main defence |

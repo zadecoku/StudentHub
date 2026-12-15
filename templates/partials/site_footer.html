@@ -1,0 +1,28 @@
+{% load i18n %}
+<footer class="on-dark bg-navy-900 text-navy-300">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="space-y-4">
+      <a href="{% url 'pages:landing' %}" class="inline-flex items-center gap-2.5 rounded-lg text-white no-underline">
+        <span class="block size-9">{% include "icons/logo.svg" %}</span>
+        <span class="font-display text-xl font-extrabold tracking-tight">StudentHub</span>
+      </a>
+      <p class="font-display font-semibold text-white"><span lang="en">Connect. Learn. Grow.</span></p>
+      <p class="max-w-sm">{% translate "A nonprofit platform in development for university students in Albania." %}</p>
+      <p class="font-semibold text-emerald-300">Nga studentët, për studentët.</p>
+    </div>
+    <nav aria-label="{% translate "Footer navigation" %}">
+      <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-wider text-white">{% translate "Navigation" %}</h2>
+      <ul class="space-y-1">
+        <li><a class="inline-flex min-h-11 items-center rounded hover:text-white" href="{% url 'pages:landing' %}#platforma">{% translate "Platform" %}</a></li>
+        <li><a class="inline-flex min-h-11 items-center rounded hover:text-white" href="{% url 'pages:landing' %}#vecorite">{% translate "Features" %}</a></li>
+        <li><a class="inline-flex min-h-11 items-center rounded hover:text-white" href="{% url 'pages:landing' %}#misioni">{% translate "Mission" %}</a></li>
+        <li><a class="inline-flex min-h-11 items-center rounded hover:text-white" href="{% url 'pages:landing' %}#ecuria">{% translate "Progress" %}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-wider text-white">{% translate "Status" %}</h2>
+      <p class="badge badge-status mb-3">{% include "icons/clock.svg" %}{% translate "In development" %}</p>
+      <p>{% translate "No accounts are created and no personal data is collected yet." %}</p>
+    </div>
+  </div>
+</footer>

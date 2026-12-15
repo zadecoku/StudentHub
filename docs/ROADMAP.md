@@ -10,12 +10,13 @@ There is no fixed launch date. Progress is measured by accepted deliverables. Ea
 |---|---|---:|---|
 | 0 | Planning and requirements | – | – |
 | 1 | Project foundation | 40–60 | Phase 0 |
-| 2 | Authentication and academic structure | 50–80 | Phase 1 |
+| 1.1 | UI/UX audit and visual refinement | Not estimated | Phase 1 |
+| 2 | Authentication and academic structure | 50–80 | Phase 1.1 |
 | 3 | Opportunities and moderation | 70–110 | Phase 2 |
 | 4 | Academic resource library | 90–130 | Phase 3 |
 | 5 | Security hardening and closed pilot | 50–80 | Phase 4 |
 | 6 | Subject Q&A | 70–110 | Phase 5 |
-| 7 | Public launch (ADR-019, proposed) | Not estimated | Phase 6 |
+| 7 | Public launch (ADR-019) | Not estimated | Phase 6 |
 | 8–13 | Advanced modules | Not estimated | Entry conditions below |
 
 The hours are planning estimates (AS-03), not commitments. Weekly availability is unknown (UQ-09).
@@ -47,6 +48,22 @@ The hours are planning estimates (AS-03), not commitments. Weekly availability i
   - The health check detects a lost database connection.
   - The landing page works from 320 px, by keyboard, with no automated WCAG AA violations.
   - A local database backup and restore succeeds.
+
+### Phase 1.1: UI/UX audit and visual refinement
+
+Added by the owner on 2026-12-15, after Phase 1.
+
+- **Objective:** Improve visual identity, usability, accessibility and Albanian content without new business functionality.
+- **Requirements:** FR-PUB-01, NFR-A11Y-01, NFR-UX-01, NFR-I18N-01, NFR-PRV-02.
+- **Technical tasks:** Conceptual platform preview in the hero, navigation refinement (active section, scroll offset, mobile menu), refined platform, features, mission, roadmap and footer sections, Albanian language review, responsive review from 320 to 1920 px.
+- **Dependencies:** Phase 1 commit.
+- **Constraints:** No change to the database schema, security controls or architecture. No registration, login, new data, dependencies, frameworks, external assets or tracking. Previews are labelled as illustrations and show no invented people, partners, statistics or available features.
+- **Testing:** Existing suite plus browser tests for the new navigation and layout behaviour, automated accessibility scans, manual keyboard checks.
+- **Acceptance criteria:**
+  - No horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1920 px.
+  - No automated WCAG AA violations; keyboard and reduced-motion behaviour verified.
+  - Roadmap section matches PROJECT_STATUS.md.
+  - All interface text translated, with a reviewed Albanian catalogue.
 
 ### Phase 2: Authentication and academic structure
 

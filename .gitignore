@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Generated assets
+/static/css/app.css
+/staticfiles/
+*.mo
+
+# Local data: never commit user content or database copies
+/backups/
+/media/
+*.dump
+*.sqlite3
+
+# Test output
+/test-results/
+/playwright-report/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

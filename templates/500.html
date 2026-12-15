@@ -1,0 +1,6 @@
+{% extends "errors/error_page.html" %}
+{% load i18n %}
+{% block error_title %}{% translate "Something went wrong" %}{% endblock %}
+{% block error_code %}500{% endblock %}
+{% block error_heading %}{% translate "Something went wrong" %}{% endblock %}
+{% block error_message %}{% translate "An unexpected error occurred. Please try again in a few minutes." %}{% endblock %}

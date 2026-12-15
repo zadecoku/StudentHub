@@ -15,6 +15,7 @@ This guide explains how to resume work. It does not record progress; that is in 
    ```
    The first command must return the StudentHub folder. If it returns `C:/`, stop: Git is using the wrong repository. Do not modify the separate repository at `C:\`.
 5. **Confirm approval:** check that the phase you are about to work on has been explicitly approved.
+6. **Check the branch:** phase work stays on its branch. Do not merge into `main`, push or create a remote without explicit approval.
 
 ## Prompt for a new session
 
@@ -34,9 +35,9 @@ To authorise a phase:
 | WSL | 3.0.5.0 |
 | Git | 2.43.0 |
 | Node.js | 26.13.1, not needed under ADR-018 |
-| GitHub CLI, uv | Not installed |
+| GitHub CLI, uv | Not installed on the host; uv runs inside the containers |
 
-There is no application to run yet. Setup commands will be added to `README.md` in Phase 1.
+Everything runs in Docker. Run commands are in `README.md`; checks are in `docs/TESTING_STRATEGY.md`; backup, restore and settings are in `docs/DEPLOYMENT.md`. Copy `.env.example` to `.env` before the first start.
 
 ## Closing a session
 

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% comment %}
+Developer-only component catalogue (DESIGN_PREVIEW_ENABLED). Not linked from any page,
+never enabled in production. Headings are developer text and intentionally not translated;
+sample content is synthetic.
+{% endcomment %}
+{% block title %}Design preview · StudentHub{% endblock %}
+{% block content %}
+<div class="container-page section space-y-16">
+  <header class="space-y-3">
+    <p class="eyebrow">Developer tool</p>
+    <h1 class="heading-lg">Design system preview</h1>
+    <p class="lead">Every reusable component in its supported states. Rules and tokens: docs/DESIGN_SYSTEM.md.</p>
+  </header>
+
+  <section aria-labelledby="dp-colours" class="space-y-4">
+    <h2 id="dp-colours" class="heading-md">Colour tokens</h2>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-brand-600"></span><p class="mt-2 text-sm font-semibold">brand-600 · Indigo</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-brand-700"></span><p class="mt-2 text-sm font-semibold">brand-700</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-brand-400"></span><p class="mt-2 text-sm font-semibold">brand-400 · Lavender</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-navy-900"></span><p class="mt-2 text-sm font-semibold">navy-900 · Dark Navy</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg border border-line bg-navy-50"></span><p class="mt-2 text-sm font-semibold">navy-50 · Off White</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-emerald-500"></span><p class="mt-2 text-sm font-semibold">emerald-500</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-emerald-700"></span><p class="mt-2 text-sm font-semibold">emerald-700 · text</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-danger-700"></span><p class="mt-2 text-sm font-semibold">danger-700</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-warning-700"></span><p class="mt-2 text-sm font-semibold">warning-700</p></li>
+      <li class="card p-3"><span class="block h-12 rounded-lg bg-navy-600"></span><p class="mt-2 text-sm font-semibold">navy-600 · muted text</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="dp-type" class="space-y-4">
+    <h2 id="dp-type" class="heading-md">Typography</h2>
+    <p class="heading-xl">Një komunitet</p>
+    <p class="heading-lg">Arsim pa barriera</p>
+    <p class="heading-md">Biblioteka Akademike</p>
+    <p class="lead">Lead text in Inter. Shkronjat ë dhe ç shfaqen saktë: çështje, mëngjes, Çabej.</p>
+    <p>Body text in Inter at 16px with 1.6 line height.</p>
+  </section>
+
+  <section aria-labelledby="dp-buttons" class="space-y-4">
+    <h2 id="dp-buttons" class="heading-md">Buttons</h2>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="btn btn-primary">Primary</button>
+      <button type="button" class="btn btn-secondary">Secondary</button>
+      <button type="button" class="btn btn-ghost">Ghost</button>
+      <button type="button" class="btn btn-primary btn-lg">Large</button>
+      <button type="button" class="btn btn-primary" disabled>Disabled</button>
+    </div>
+    <div class="on-dark flex flex-wrap gap-3 rounded-2xl bg-navy-900 p-5">
+      <button type="button" class="btn btn-primary">Primary on dark</button>
+      <button type="button" class="btn btn-secondary">Secondary on dark</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="dp-badges" class="space-y-4">
+    <h2 id="dp-badges" class="heading-md">Badges</h2>
+    <div class="flex flex-wrap gap-3">
+      <span class="badge badge-brand">Brand</span>
+      <span class="badge badge-success">{% include "icons/check.svg" %}Success</span>
+      <span class="badge badge-neutral">Neutral</span>
+      <span class="badge badge-warning">{% include "icons/clock.svg" %}Warning</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="dp-alerts" class="space-y-3">
+    <h2 id="dp-alerts" class="heading-md">Alerts</h2>
+    {% include "components/alert.html" with tone="info" title="Information" message="Sample informational message." %}
+    {% include "components/alert.html" with tone="success" title="Success" message="Sample success message." %}
+    {% include "components/alert.html" with tone="warning" title="Warning" message="Sample warning message." %}
+    {% include "components/alert.html" with tone="danger" title="Error" message="Sample error message." %}
+  </section>
+
+  <section aria-labelledby="dp-cards" class="space-y-4">
+    <h2 id="dp-cards" class="heading-md">Cards</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="card"><span class="icon-tile">{% include "icons/library.svg" %}</span><h3 class="heading-md mt-4">Static card</h3><p class="mt-2 text-ink-muted">Synthetic sample content.</p></div>
+      <div class="card card-interactive"><span class="icon-tile">{% include "icons/award.svg" %}</span><h3 class="heading-md mt-4">Interactive card</h3><p class="mt-2 text-ink-muted">Lifts on hover when motion is allowed.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dp-forms" class="space-y-4">
+    <h2 id="dp-forms" class="heading-md">Form fields</h2>
+    <p class="text-ink-muted">Display only: this form has no submit action and is never sent.</p>
+    <div class="card grid max-w-xl gap-5">
+      {% for field in empty_form %}{% include "components/field.html" with field=field %}{% endfor %}
+      {% for field in invalid_form %}{% include "components/field.html" with field=field %}{% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="dp-states" class="space-y-4">
+    <h2 id="dp-states" class="heading-md">Loading, empty and error states</h2>
+    <div class="card space-y-4">
+      {% include "components/loading.html" %}
+      <div class="space-y-2" aria-hidden="true"><div class="skeleton h-4 w-2/3"></div><div class="skeleton h-4 w-1/2"></div></div>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      {% include "components/empty_state.html" with title="No saved items" message="Synthetic empty state message." %}
+      {% include "components/error_state.html" with title="Could not load" message="Synthetic error state message." retry_url="#dp-states" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

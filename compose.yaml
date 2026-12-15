@@ -1,0 +1,78 @@
+# Local development only. Requires a .env file copied from .env.example.
+name: studenthub
+
+x-app-environment: &app-environment
+  DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.dev}
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+  DJANGO_LOG_LEVEL: ${DJANGO_LOG_LEVEL:-INFO}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+  # The application receives only the restricted role, never the administrator.
+  POSTGRES_USER: ${POSTGRES_APP_USER:?Set POSTGRES_APP_USER in .env}
+  POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+
+services:
+  db:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:?Set POSTGRES_APP_USER in .env}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./ops/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP check: the temporary server used during initialisation listens only on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    # No published port: the database is reachable only from the Compose network.
+
+  web:
+    build:
+      context: .
+      target: dev
+    image: studenthub-dev:local
+    environment: *app-environment
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  css:
+    image: studenthub-dev:local
+    command: ["tailwindcss", "--input", "assets/css/app.css", "--output", "static/css/app.css", "--watch=always"]
+    volumes:
+      - .:/app
+    depends_on:
+      - web
+
+  e2e:
+    build:
+      context: .
+      target: e2e
+    image: studenthub-e2e:local
+    profiles: ["e2e"]
+    environment:
+      <<: *app-environment
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      # Playwright's synchronous API runs an event loop in the test thread.
+      DJANGO_ALLOW_ASYNC_UNSAFE: "true"
+    volumes:
+      - .:/app
+    command: ["pytest", "-m", "e2e"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

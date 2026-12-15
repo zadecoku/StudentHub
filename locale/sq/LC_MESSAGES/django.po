@@ -1,0 +1,460 @@
+# Albanian interface text for StudentHub.
+msgid ""
+msgstr ""
+"Project-Id-Version: StudentHub\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 13:11+0100\n"
+"PO-Revision-Date: 2026-12-15 12:00+0100\n"
+"Last-Translator: StudentHub\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/models.py:56
+msgid "email address"
+msgstr "adresa e email-it"
+
+#: apps/accounts/models.py:57
+msgid "active"
+msgstr "aktiv"
+
+#: apps/accounts/models.py:58
+msgid "staff status"
+msgstr "statusi i stafit"
+
+#: apps/accounts/models.py:59
+msgid "date joined"
+msgstr "data e regjistrimit"
+
+#: apps/accounts/models.py:68
+msgid "user"
+msgstr "përdorues"
+
+#: apps/accounts/models.py:69
+msgid "users"
+msgstr "përdoruesit"
+
+#: apps/pages/content.py:33
+msgid "Academic Library"
+msgstr "Biblioteka Akademike"
+
+#: apps/pages/content.py:35
+msgid ""
+"Notes, summaries and exercises shared by students, organised by university, "
+"programme and subject, and reviewed before publication."
+msgstr ""
+"Shënime, përmbledhje dhe ushtrime të ndara nga studentët, të organizuara "
+"sipas universitetit, programit dhe lëndës, dhe të shqyrtuara para publikimit."
+
+#: apps/pages/content.py:42
+msgid "Scholarships and Opportunities"
+msgstr "Bursa dhe Mundësi"
+
+#: apps/pages/content.py:44
+msgid ""
+"Scholarships, Erasmus+ programmes, internships and competitions, checked "
+"against official sources and with clear deadlines."
+msgstr ""
+"Bursa, programe Erasmus+, praktika dhe gara, të verifikuara në burimet "
+"zyrtare dhe me afate të qarta."
+
+#: apps/pages/content.py:51
+msgid "Student Community"
+msgstr "Komuniteti Studentor"
+
+#: apps/pages/content.py:53
+msgid ""
+"Questions and answers organised by subject, with clear rules and human "
+"moderation."
+msgstr ""
+"Pyetje dhe përgjigje sipas lëndëve, me rregulla të qarta dhe moderim nga "
+"njerëz."
+
+#: apps/pages/content.py:59
+msgid "Study Groups"
+msgstr "Grupet e Studimit"
+
+#: apps/pages/content.py:60
+msgid "Groups for studying a subject together and planning study sessions."
+msgstr ""
+"Grupe për të studiuar së bashku një lëndë dhe për të planifikuar seanca "
+"studimi."
+
+#: apps/pages/content.py:65
+msgid "Mentorship"
+msgstr "Mentorimi"
+
+#: apps/pages/content.py:67
+msgid ""
+"Voluntary guidance from more experienced students, with safety and privacy "
+"at its centre."
+msgstr ""
+"Udhëzim vullnetar nga studentë me më shumë përvojë, me sigurinë dhe "
+"privatësinë në qendër."
+
+#: apps/pages/content.py:74
+msgid "AI Assistant"
+msgstr "Asistenti AI"
+
+#: apps/pages/content.py:76
+msgid ""
+"Help with understanding, summarising and revising material, with safeguards "
+"for academic integrity."
+msgstr ""
+"Ndihmë për të kuptuar, përmbledhur dhe përsëritur materialin, me masa që "
+"mbrojnë integritetin akademik."
+
+#: apps/pages/content.py:85
+msgid "Platform foundations"
+msgstr "Themelet e platformës"
+
+#: apps/pages/content.py:86
+msgid "Accounts and academic structure"
+msgstr "Llogaritë dhe struktura akademike"
+
+#: apps/pages/content.py:87
+msgid "Opportunities and moderation"
+msgstr "Mundësitë dhe moderimi"
+
+#: apps/pages/content.py:88
+msgid "Academic library"
+msgstr "Biblioteka akademike"
+
+#: apps/pages/content.py:89
+msgid "Closed pilot with a small group of students"
+msgstr "Pilot i mbyllur me një grup të vogël studentësh"
+
+#: apps/pages/content.py:90
+msgid "Subject questions and answers"
+msgstr "Pyetje dhe përgjigje sipas lëndëve"
+
+#: templates/400.html:3 templates/400.html:5
+msgid "Invalid request"
+msgstr "Kërkesë e pavlefshme"
+
+#: templates/400.html:6
+msgid "The request could not be processed."
+msgstr "Kërkesa nuk mund të përpunohej."
+
+#: templates/403.html:3 templates/403.html:5
+msgid "Access denied"
+msgstr "Qasja nuk lejohet"
+
+#: templates/403.html:6
+msgid "You do not have permission to view this page."
+msgstr "Nuk ke leje për të parë këtë faqe."
+
+#: templates/403_csrf.html:3 templates/403_csrf.html:5
+msgid "The form has expired"
+msgstr "Formulari ka skaduar"
+
+#: templates/403_csrf.html:6
+msgid "For your security, reload the page and try again."
+msgstr "Për sigurinë tënde, ringarko faqen dhe provo përsëri."
+
+#: templates/404.html:3 templates/404.html:5
+msgid "Page not found"
+msgstr "Faqja nuk u gjet"
+
+#: templates/404.html:6
+msgid "The page you are looking for does not exist or has been moved."
+msgstr "Faqja që po kërkon nuk ekziston ose është zhvendosur."
+
+#: templates/500.html:3 templates/500.html:5
+msgid "Something went wrong"
+msgstr "Diçka shkoi keq"
+
+#: templates/500.html:6
+msgid "An unexpected error occurred. Please try again in a few minutes."
+msgstr "Ndodhi një gabim i papritur. Provo përsëri pas pak minutash."
+
+#: templates/base.html:7 templates/pages/landing.html:17
+msgid ""
+"StudentHub connects students with educational resources, academic "
+"opportunities and a collaborative learning community."
+msgstr ""
+"StudentHub i lidh studentët me burime mësimore, mundësi akademike dhe një "
+"komunitet ku mësohet së bashku."
+
+#: templates/base.html:17
+msgid "Skip to main content"
+msgstr "Kalo te përmbajtja kryesore"
+
+#: templates/components/error_state.html:7
+msgid "Try again"
+msgstr "Provo përsëri"
+
+#: templates/components/field.html:7
+msgid "required"
+msgstr "e detyrueshme"
+
+#: templates/components/field.html:11
+msgid "Error:"
+msgstr "Gabim:"
+
+#: templates/components/loading.html:5
+msgid "Loading…"
+msgstr "Duke u ngarkuar…"
+
+#: templates/errors/error_page.html:12
+msgid "Error"
+msgstr "Gabim"
+
+#: templates/errors/error_page.html:15
+msgid "Go to the home page"
+msgstr "Shko te faqja kryesore"
+
+#: templates/pages/landing.html:4 templates/pages/landing.html:16
+msgid "One community. More opportunities."
+msgstr "Një komunitet. Më shumë mundësi."
+
+#: templates/pages/landing.html:13
+msgid "StudentHub is in development. Registration is not open yet."
+msgstr "StudentHub është në zhvillim. Regjistrimi nuk është hapur ende."
+
+#: templates/pages/landing.html:20
+msgid "See what we are building"
+msgstr "Shiko çfarë po ndërtojmë"
+
+#: templates/pages/landing.html:21
+msgid "Read our mission"
+msgstr "Lexo misionin tonë"
+
+#: templates/pages/landing.html:34 templates/pages/landing.html:64
+msgid "Connect"
+msgstr "Lidhu"
+
+#: templates/pages/landing.html:39 templates/pages/landing.html:69
+msgid "Learn"
+msgstr "Mëso"
+
+#: templates/pages/landing.html:44 templates/pages/landing.html:74
+msgid "Grow"
+msgstr "Rritu"
+
+#: templates/pages/landing.html:57 templates/partials/site_footer.html:16
+#: templates/partials/site_header.html:15
+msgid "Platform"
+msgstr "Platforma"
+
+#: templates/pages/landing.html:58
+msgid "Studies, opportunities and community in one place"
+msgstr "Studimet, mundësitë dhe komuniteti në një vend"
+
+#: templates/pages/landing.html:59
+msgid ""
+"StudentHub aims to bring study materials, academic opportunities and help "
+"from other students together in one organised, carefully reviewed and free "
+"place."
+msgstr ""
+"StudentHub synon të bashkojë materialet e studimit, mundësitë akademike dhe "
+"ndihmën nga studentët e tjerë në një vend të organizuar, të shqyrtuar me "
+"kujdes dhe falas."
+
+#: templates/pages/landing.html:65
+msgid ""
+"Ask questions about your subjects and help other students with what you "
+"already know."
+msgstr ""
+"Bëj pyetje për lëndët e tua dhe ndihmo studentët e tjerë me atë që di tashmë."
+
+#: templates/pages/landing.html:70
+msgid ""
+"Find notes and study materials shared by students and reviewed before "
+"publication."
+msgstr ""
+"Gjej shënime dhe materiale studimi të ndara nga studentët dhe të shqyrtuara "
+"para publikimit."
+
+#: templates/pages/landing.html:75
+msgid ""
+"Discover scholarships, internships, Erasmus+ programmes and competitions "
+"from official sources."
+msgstr "Zbulo bursa, praktika, programe Erasmus+ dhe gara nga burime zyrtare."
+
+#: templates/pages/landing.html:85 templates/partials/site_footer.html:17
+#: templates/partials/site_header.html:16
+msgid "Features"
+msgstr "Veçoritë"
+
+#: templates/pages/landing.html:86
+msgid "What we are building"
+msgstr "Çfarë po ndërtojmë"
+
+#: templates/pages/landing.html:87
+msgid "These are the planned parts of StudentHub."
+msgstr "Këto janë pjesët e planifikuara të platformës StudentHub."
+
+#: templates/pages/landing.html:90
+msgid "Nothing is available yet"
+msgstr "Asgjë nuk është ende e disponueshme"
+
+#: templates/pages/landing.html:91
+msgid ""
+"None of these features can be used yet. StudentHub is in development, and "
+"this page describes plans."
+msgstr ""
+"Asnjë nga këto veçori nuk mund të përdoret ende. StudentHub është në "
+"zhvillim dhe kjo faqe përshkruan planet."
+
+#: templates/pages/landing.html:96 templates/pages/landing.html:105
+msgid "First version"
+msgstr "Versioni i parë"
+
+#: templates/pages/landing.html:97
+msgid "Being built now"
+msgstr "Po ndërtohet tani"
+
+#: templates/pages/landing.html:111 templates/pages/landing.html:120
+msgid "Planned for later"
+msgstr "Planifikuar për më vonë"
+
+#: templates/pages/landing.html:112
+msgid "After the first version"
+msgstr "Pas versionit të parë"
+
+#: templates/pages/landing.html:131 templates/partials/site_footer.html:18
+#: templates/partials/site_header.html:17
+msgid "Mission"
+msgstr "Misioni"
+
+#: templates/pages/landing.html:132
+msgid "Education without barriers"
+msgstr "Arsim pa barriera"
+
+#: templates/pages/landing.html:133
+msgid ""
+"StudentHub is being built as a nonprofit initiative, by students and for "
+"students. Access will be free, with no advertising and no sale of personal "
+"data."
+msgstr ""
+"StudentHub po ndërtohet si një nismë jofitimprurëse, nga studentët dhe për "
+"studentët. Qasja do të jetë falas, pa reklama dhe pa shitje të të dhënave "
+"personale."
+
+#: templates/pages/landing.html:134
+msgid ""
+"The legal form of the organisation behind StudentHub has not been "
+"established yet. We will publish it once it has."
+msgstr ""
+"Forma ligjore e organizatës që qëndron pas StudentHub nuk është përcaktuar "
+"ende. Do ta bëjmë publike sapo të përcaktohet."
+
+#: templates/pages/landing.html:139
+msgid "Free access"
+msgstr "Qasje falas"
+
+#: templates/pages/landing.html:140
+msgid "Educational resources for every student, without fees or subscriptions."
+msgstr "Burime mësimore për çdo student, pa tarifa dhe pa abonime."
+
+#: templates/pages/landing.html:144
+msgid "Knowledge sharing"
+msgstr "Ndarje e dijes"
+
+#: templates/pages/landing.html:145
+msgid "What one student learns can help many others."
+msgstr "Ajo që mëson një student mund të ndihmojë shumë të tjerë."
+
+#: templates/pages/landing.html:149
+msgid "Equal opportunities"
+msgstr "Mundësi të barabarta"
+
+#: templates/pages/landing.html:150
+msgid ""
+"Scholarships and programmes visible to students at every university, not "
+"only to the best informed."
+msgstr ""
+"Bursat dhe programet të dukshme për studentët e çdo universiteti, jo vetëm "
+"për më të informuarit."
+
+#: templates/pages/landing.html:154
+msgid "Collaboration"
+msgstr "Bashkëpunim"
+
+#: templates/pages/landing.html:155
+msgid "Students who learn together and support each other."
+msgstr "Studentë që mësojnë së bashku dhe mbështesin njëri-tjetrin."
+
+#: templates/pages/landing.html:159
+msgid "Responsible technology"
+msgstr "Teknologji e përgjegjshme"
+
+#: templates/pages/landing.html:160
+msgid "Privacy, safety and accessibility are considered in every decision."
+msgstr "Privatësia, siguria dhe aksesueshmëria merren parasysh në çdo vendim."
+
+#: templates/pages/landing.html:170 templates/partials/site_footer.html:19
+#: templates/partials/site_header.html:18
+msgid "Progress"
+msgstr "Ecuria"
+
+#: templates/pages/landing.html:171
+msgid "Where we are today"
+msgstr "Ku jemi sot"
+
+#: templates/pages/landing.html:172
+msgid ""
+"StudentHub is being built step by step. Registration will open only when the "
+"platform is secure and ready."
+msgstr ""
+"StudentHub po ndërtohet hap pas hapi. Regjistrimi do të hapet vetëm kur "
+"platforma të jetë e sigurt dhe gati."
+
+#: templates/pages/landing.html:173
+msgid ""
+"We do not collect any personal data at this stage. When registration opens, "
+"it will be announced on this page."
+msgstr ""
+"Në këtë fazë nuk mbledhim asnjë të dhënë personale. Kur të hapet "
+"regjistrimi, do ta njoftojmë në këtë faqe."
+
+#: templates/pages/landing.html:181
+msgid "In progress"
+msgstr "Në punë"
+
+#: templates/pages/landing.html:183
+msgid "Planned"
+msgstr "Në plan"
+
+#: templates/partials/site_footer.html:10
+msgid "A nonprofit platform in development for university students in Albania."
+msgstr ""
+"Një platformë jofitimprurëse në zhvillim për studentët e universiteteve në "
+"Shqipëri."
+
+#: templates/partials/site_footer.html:13
+msgid "Footer navigation"
+msgstr "Navigimi në fund të faqes"
+
+#: templates/partials/site_footer.html:14
+msgid "Navigation"
+msgstr "Navigimi"
+
+#: templates/partials/site_footer.html:23
+msgid "Status"
+msgstr "Statusi"
+
+#: templates/partials/site_footer.html:24
+#: templates/partials/site_header.html:20
+msgid "In development"
+msgstr "Në zhvillim"
+
+#: templates/partials/site_footer.html:25
+msgid "No accounts are created and no personal data is collected yet."
+msgstr "Ende nuk krijohen llogari dhe nuk mblidhen të dhëna personale."
+
+#: templates/partials/site_header.html:4
+msgid "StudentHub home page"
+msgstr "Faqja kryesore e StudentHub"
+
+#: templates/partials/site_header.html:11
+msgid "Menu"
+msgstr "Menyja"
+
+#: templates/partials/site_header.html:13
+msgid "Main navigation"
+msgstr "Navigimi kryesor"

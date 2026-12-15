@@ -1,0 +1,11 @@
+{% comment %}
+Alert. Parameters: tone (info|success|warning|danger), title (optional), message,
+live (optional: "status" or "alert", only when the alert appears after a user action).
+{% endcomment %}
+<div class="alert alert-{{ tone|default:'info' }}"{% if live %} role="{{ live }}"{% endif %}>
+  {% if tone == "success" %}{% include "icons/check.svg" %}{% elif tone == "warning" %}{% include "icons/alert.svg" %}{% elif tone == "danger" %}{% include "icons/x-circle.svg" %}{% else %}{% include "icons/info.svg" %}{% endif %}
+  <div>
+    {% if title %}<p class="alert-title">{{ title }}</p>{% endif %}
+    <p>{{ message }}</p>
+  </div>
+</div>

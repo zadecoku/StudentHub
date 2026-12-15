@@ -1,0 +1,7 @@
+{% comment %}Empty state. Parameters: title, message, action_url and action_label (optional).{% endcomment %}
+<div class="state">
+  <span class="state-icon">{% include "icons/inbox.svg" %}</span>
+  <h3 class="heading-md">{{ title }}</h3>
+  <p class="max-w-md text-ink-muted">{{ message }}</p>
+  {% if action_url %}<a class="btn btn-secondary" href="{{ action_url }}">{{ action_label }}</a>{% endif %}
+</div>

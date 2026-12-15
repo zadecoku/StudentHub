@@ -1,0 +1,6 @@
+{% extends "errors/error_page.html" %}
+{% load i18n %}
+{% block error_title %}{% translate "The form has expired" %}{% endblock %}
+{% block error_code %}403{% endblock %}
+{% block error_heading %}{% translate "The form has expired" %}{% endblock %}
+{% block error_message %}{% translate "For your security, reload the page and try again." %}{% endblock %}

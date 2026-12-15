@@ -1,0 +1,5 @@
+{% load i18n %}{% comment %}Loading state. Parameter: label (optional).{% endcomment %}
+<div class="flex items-center gap-3 text-ink-muted" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>{{ label|default:_("Loading…") }}</span>
+</div>

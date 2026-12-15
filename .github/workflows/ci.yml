@@ -1,0 +1,111 @@
+# Continuous integration. Mirrors the local checks in docs/TESTING_STRATEGY.md.
+# Actions are pinned to full commit SHAs; update them deliberately.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.15"
+  UV_PYTHON_DOWNLOADS: automatic
+
+jobs:
+  quality:
+    name: Lint, types and translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends gettext
+      - run: uv sync --locked
+      - name: Formatting
+        run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check .
+      - name: Type check
+        run: uv run mypy .
+      - name: Translations are complete
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+        run: |
+          uv run python manage.py makemessages -l sq --ignore=.venv --no-obsolete
+          uv run python ops/check_translations.py
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.7-trixie
+        env:
+          POSTGRES_DB: studenthub
+          POSTGRES_USER: studenthub_ci
+          POSTGRES_PASSWORD: ci-only-database-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U studenthub_ci -d studenthub"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_DB: studenthub
+      POSTGRES_USER: studenthub_ci
+      POSTGRES_PASSWORD: ci-only-database-password
+      DJANGO_ALLOW_ASYNC_UNSAFE: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends gettext
+      - run: uv sync --locked
+      - name: Install Tailwind CSS (checksum verified)
+        run: sh ops/install_tailwind.sh "$RUNNER_TEMP/tailwindcss" amd64
+      - name: Build assets and translations
+        run: |
+          "$RUNNER_TEMP/tailwindcss" --input assets/css/app.css --output static/css/app.css --minify
+          uv run python manage.py compilemessages --ignore=.venv
+      - name: Migrations are complete
+        run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
+      - name: Unit and integration tests
+        run: uv run pytest
+      - name: Install Playwright browser
+        run: uv run playwright install --with-deps chromium
+      - name: Browser tests
+        run: uv run pytest -m e2e
+
+  security:
+    name: Security scans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked
+      - name: Dependency vulnerabilities
+        run: uv run pip-audit --progress-spinner off --path .venv/lib/python3.14/site-packages
+      - name: Secret scan (full history)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner

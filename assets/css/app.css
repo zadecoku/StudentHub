@@ -1,0 +1,453 @@
+/*
+ * StudentHub design system. Source for the Tailwind standalone CLI (ADR-018).
+ * Output: static/css/app.css (generated, not committed).
+ * Tokens and usage rules: docs/DESIGN_SYSTEM.md. Contrast values: ADR-014.
+ */
+@import "tailwindcss" source(none);
+@source "../../templates";
+@source "../../apps";
+
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Tokens ----------
+ * Only these colours exist; Tailwind's default palette is removed so templates
+ * cannot use unreviewed values. Brand values come from the approved identity.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Brand: Indigo #4F46E5 (600) and Lavender #818CF8 (400) */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+
+  /* Neutrals: Dark Navy #111827 (900) and Off White #F8FAFC (50) */
+  --color-navy-50: #f8fafc;
+  --color-navy-100: #f3f4f6;
+  --color-navy-200: #e5e7eb;
+  --color-navy-300: #d1d5db;
+  --color-navy-400: #9ca3af;
+  --color-navy-500: #6b7280;
+  --color-navy-600: #4b5563;
+  --color-navy-700: #374151;
+  --color-navy-800: #1f2937;
+  --color-navy-900: #111827;
+  --color-navy-950: #0b1120;
+
+  /* Emerald #10B981 (500); 700 is the accessible text variant */
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-500: #10b981;
+  --color-emerald-700: #047857;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-200: #fecaca;
+  --color-danger-700: #b91c1c;
+  --color-warning-50: #fffbeb;
+  --color-warning-200: #fde68a;
+  --color-warning-700: #b45309;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px -12px rgb(17 24 39 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(17 24 39 / 0.05), 0 18px 40px -16px rgb(49 46 129 / 0.28);
+}
+
+/* Semantic tokens: components use these, so dark mode can later override them in one place (DD-05). */
+:root {
+  --sh-canvas: var(--color-navy-50);
+  --sh-surface: var(--color-white);
+  --sh-ink: var(--color-navy-900);
+  --sh-ink-muted: var(--color-navy-600);
+  --sh-line: var(--color-navy-200);
+  --sh-primary: var(--color-brand-600);
+  --sh-primary-hover: var(--color-brand-700);
+  --sh-on-primary: var(--color-white);
+  --sh-focus: var(--color-brand-600);
+  --sh-header-height: 4rem;
+}
+
+@theme inline {
+  --color-canvas: var(--sh-canvas);
+  --color-surface: var(--sh-surface);
+  --color-ink: var(--sh-ink);
+  --color-ink-muted: var(--sh-ink-muted);
+  --color-line: var(--sh-line);
+  --color-primary: var(--sh-primary);
+  --color-primary-hover: var(--sh-primary-hover);
+  --color-on-primary: var(--sh-on-primary);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--sh-header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background-color: var(--sh-canvas);
+    color: var(--sh-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--sh-focus);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  /* On dark surfaces Indigo is 2.8:1; Lavender is 5.9:1 (ADR-014). */
+  .on-dark { --sh-focus: var(--color-brand-400); }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    @media (width >= 48rem) { padding-inline: 2rem; }
+  }
+  .section { padding-block: 4.5rem; @media (width >= 64rem) { padding-block: 6.5rem; } }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-navy-900);
+    color: var(--color-white);
+    font-weight: 600;
+    --sh-focus: var(--color-brand-400);
+    &:focus { top: 1rem; }
+  }
+
+  /* Typography */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand-700);
+  }
+  .on-dark .eyebrow { color: var(--color-brand-300); }
+  .heading-xl { font-size: clamp(2.25rem, 6vw + 0.5rem, 4.25rem); font-weight: 800; letter-spacing: -0.035em; }
+  .heading-lg { font-size: clamp(1.875rem, 3vw + 0.75rem, 2.75rem); font-weight: 800; }
+  .heading-md { font-size: 1.25rem; font-weight: 700; }
+  .lead { font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.25rem); color: var(--sh-ink-muted); max-width: 40rem; }
+  .on-dark .lead { color: var(--color-navy-300); }
+
+  /* Buttons: minimum 44px target size */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    &:disabled, &[aria-disabled="true"] { cursor: not-allowed; opacity: 0.6; }
+    & svg { width: 1.25rem; height: 1.25rem; flex: none; }
+  }
+  .btn-lg { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; }
+  .btn-primary {
+    background: var(--sh-primary);
+    color: var(--sh-on-primary);
+    box-shadow: 0 8px 20px -10px rgb(79 70 229 / 0.7);
+    &:hover { background: var(--sh-primary-hover); }
+  }
+  .btn-secondary {
+    background: var(--sh-surface);
+    color: var(--sh-ink);
+    border-color: var(--color-navy-300);
+    &:hover { border-color: var(--color-brand-400); color: var(--color-brand-700); }
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-brand-700);
+    &:hover { background: var(--color-brand-50); }
+  }
+  .on-dark .btn-secondary {
+    background: rgb(255 255 255 / 0.06);
+    color: var(--color-white);
+    border-color: rgb(255 255 255 / 0.28);
+    &:hover { background: rgb(255 255 255 / 0.12); border-color: var(--color-brand-300); color: var(--color-white); }
+  }
+
+  /* Cards */
+  .card {
+    position: relative;
+    background: var(--sh-surface);
+    border: 1px solid var(--sh-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    @media (width >= 48rem) { padding: 1.75rem; }
+  }
+  .card-interactive {
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    &:hover { box-shadow: var(--shadow-lift); border-color: var(--color-brand-200); }
+    @media (prefers-reduced-motion: no-preference) { &:hover { transform: translateY(-2px); } }
+  }
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    background: var(--color-brand-50);
+    color: var(--color-brand-700);
+    & svg { width: 1.5rem; height: 1.5rem; }
+  }
+
+  /* Badges: always carry text, never colour alone */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid transparent;
+    & svg { width: 0.875rem; height: 0.875rem; flex: none; }
+  }
+  .badge-brand { background: var(--color-brand-50); color: var(--color-brand-800); border-color: var(--color-brand-200); }
+  .badge-success { background: var(--color-emerald-50); color: var(--color-emerald-700); border-color: var(--color-emerald-100); }
+  .badge-neutral { background: var(--color-navy-100); color: var(--color-navy-700); border-color: var(--color-navy-200); }
+  .badge-warning { background: var(--color-warning-50); color: var(--color-warning-700); border-color: var(--color-warning-200); }
+  .on-dark .badge-status { background: rgb(16 185 129 / 0.12); color: var(--color-emerald-300); border-color: rgb(16 185 129 / 0.35); }
+
+  /* Alerts */
+  .alert {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius-control);
+    border: 1px solid;
+    & svg { width: 1.25rem; height: 1.25rem; flex: none; margin-top: 0.125rem; }
+  }
+  .alert-title { font-weight: 700; }
+  .alert-info { background: var(--color-brand-50); border-color: var(--color-brand-200); color: var(--color-brand-900); }
+  .alert-success { background: var(--color-emerald-50); border-color: var(--color-emerald-100); color: var(--color-emerald-700); }
+  .alert-warning { background: var(--color-warning-50); border-color: var(--color-warning-200); color: var(--color-warning-700); }
+  .alert-danger { background: var(--color-danger-50); border-color: var(--color-danger-200); color: var(--color-danger-700); }
+
+  /* Forms */
+  .field { display: grid; gap: 0.375rem; }
+  .label { font-weight: 600; font-size: 0.9375rem; }
+  .required-mark { color: var(--color-danger-700); margin-inline-start: 0.125rem; }
+  .help-text { font-size: 0.875rem; color: var(--sh-ink-muted); }
+  .error-text { font-size: 0.875rem; font-weight: 600; color: var(--color-danger-700); }
+  .input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-navy-500);
+    border-radius: var(--radius-control);
+    background: var(--sh-surface);
+    color: var(--sh-ink);
+    &::placeholder { color: var(--color-navy-500); }
+    &:focus-visible { outline-offset: 1px; border-color: var(--sh-focus); }
+    &[aria-invalid="true"] { border-color: var(--color-danger-700); border-width: 2px; }
+  }
+
+  /* Navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.92);
+    border-bottom: 1px solid var(--sh-line);
+    @supports (backdrop-filter: blur(8px)) { backdrop-filter: blur(12px); background: rgb(255 255 255 / 0.8); }
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    color: var(--color-navy-700);
+    text-decoration: none;
+    &:hover { color: var(--color-brand-700); background: var(--color-brand-50); }
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--color-navy-300);
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    background: var(--sh-surface);
+    & svg { width: 1.25rem; height: 1.25rem; }
+    &[aria-expanded="true"] .icon-open { display: none; }
+    &[aria-expanded="false"] .icon-close { display: none; }
+  }
+
+  /* States */
+  .state {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border: 1px dashed var(--color-navy-300);
+    border-radius: var(--radius-card);
+    background: var(--sh-surface);
+  }
+  .state-icon { width: 3rem; height: 3rem; color: var(--color-brand-600); }
+  .state-error { border-style: solid; border-color: var(--color-danger-200); }
+  .state-error .state-icon { color: var(--color-danger-700); }
+  .spinner {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 3px solid var(--color-brand-100);
+    border-top-color: var(--color-brand-600);
+    animation: spin 0.9s linear infinite;
+    @media (prefers-reduced-motion: reduce) { animation-duration: 2.4s; }
+  }
+  .skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--color-navy-100), var(--color-navy-200), var(--color-navy-100));
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+    @media (prefers-reduced-motion: reduce) { animation: none; }
+  }
+
+  /* Hero decoration: purely visual, hidden from assistive technology */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-navy-900);
+    color: var(--color-white);
+  }
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(40rem 28rem at 85% 10%, rgb(99 102 241 / 0.35), transparent 70%),
+      radial-gradient(30rem 24rem at 5% 95%, rgb(16 185 129 / 0.16), transparent 70%),
+      radial-gradient(26rem 20rem at 50% 50%, rgb(129 140 248 / 0.10), transparent 70%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 75%);
+  }
+  .constellation-node {
+    fill: var(--color-navy-800);
+    stroke: rgb(129 140 248 / 0.6);
+    stroke-width: 1.5;
+  }
+  .constellation-line { stroke: rgb(129 140 248 / 0.45); stroke-width: 1.5; stroke-dasharray: 4 6; }
+  .constellation-label { fill: var(--color-white); font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+  .constellation-icon { color: var(--color-brand-300); }
+
+  .step-marker {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: var(--color-navy-100);
+    color: var(--color-navy-700);
+    border: 1px solid var(--color-navy-200);
+  }
+  .step-marker-active { background: var(--sh-primary); color: var(--sh-on-primary); border-color: var(--sh-primary); }
+}
+
+/*
+ * The menu collapses on small screens only after JavaScript has enhanced it.
+ * Deliberately outside any layer: it must override the menu's display utility class.
+ */
+@media (width < 48rem) {
+  .site-nav-menu[data-enhanced="true"][data-open="false"] { display: none; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

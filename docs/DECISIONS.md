@@ -42,6 +42,11 @@ Approved ADRs are not rewritten. To change one, add a new ADR and mark the old o
 | ADR-017 | Account deletion keeps only anonymised contributions | Approved in principle |
 | ADR-018 | Tailwind standalone CLI, no Node.js | Approved |
 | ADR-019 | Phase 7 is the public launch phase | Approved |
+| ADR-020 | uv with a committed lock file | Approved 2026-12-15 |
+| ADR-021 | Settings per environment with production safeguards | Approved 2026-12-15 |
+| ADR-022 | Security headers through a small middleware | Approved 2026-12-15, subject to continuous security testing |
+| ADR-023 | `pages` module for public pages | Approved 2026-12-15 |
+| ADR-024 | Restricted database role for the application | Approved 2026-12-15 |
 
 ## Approved decisions
 
@@ -184,7 +189,7 @@ Contrast ratios, calculated with the WCAG formula:
 | `#B91C1C` | Error text (variant) | 6.47 | 6.18 | 2.74 | Light backgrounds |
 | `#B45309` | Warning text (variant) | 5.02 | 4.80 | 3.53 | Light backgrounds |
 
-## Proposed decisions
+## Decisions approved on 2026-12-15
 
 ### ADR-015: Version baseline
 
@@ -194,6 +199,7 @@ Contrast ratios, calculated with the WCAG formula:
 - **Alternatives considered:** Django 6.1, whose support ends in December 2027; PostgreSQL 19, whose latest release is still 19.0; Python 3.13, which now receives only security fixes.
 - **Rationale:** Django 5.2 is supported until April 2028, declares Python 3.14 support and requires PostgreSQL 14 or later. PostgreSQL 18 is supported until November 2030.
 - **Consequences:** Plan a move to the next Django LTS before April 2028.
+- **Verification (2026-12-15):** Resolved and locked: Python 3.14.11 (`python:3.14.11-slim-trixie`), Django 5.2.20, psycopg 3.3.10 with Python 3.14 Linux wheels, PostgreSQL 18.7 (`postgres:18.7-trixie`), pytest 9.2.0, pytest-django 4.14.0, Playwright 1.66.0, mypy 2.4.1 with django-stubs 5.2.9, Ruff 0.17.7. No compatibility problems required an alternative. The full suite runs on this baseline.
 
 ### ADR-016: Login email separate from institutional email
 
@@ -230,6 +236,55 @@ Contrast ratios, calculated with the WCAG formula:
 - **Alternatives considered:** Renumbering all later phases.
 - **Rationale:** Gives launch readiness an explicit place and avoids confusing references.
 - **Consequences:** No product scope is added.
+
+## Decisions approved with Phase 1
+
+These were made during Phase 1 within its approved scope and approved by the owner on 2026-12-15, when Phase 1 was conditionally approved.
+
+### ADR-020: uv with a committed lock file
+
+- **Status:** Approved 2026-12-15
+- **Context:** Dependencies must be reproducible and verifiable.
+- **Decision:** Declare dependencies in `pyproject.toml` and lock every package, with hashes, in `uv.lock`. The pinned uv binary is copied from its official image into the container. CI uses the same lock.
+- **Alternatives considered:** pip with pip-tools; Poetry.
+- **Rationale:** One fast tool for resolving, locking and installing, with hash-checked installs and no global installation needed.
+- **Consequences:** Contributors use uv through the container. Updating a dependency means updating the lock and rebuilding.
+
+### ADR-021: Settings per environment with production safeguards
+
+- **Status:** Approved 2026-12-15
+- **Context:** Development, tests and production need different settings, and production must never start in an unsafe state.
+- **Decision:** One shared base module plus `dev`, `test` and `prod` modules, all read from environment variables. Production refuses to start when critical settings are missing or insecure.
+- **Alternatives considered:** One settings file with conditionals; a third-party settings library.
+- **Rationale:** Differences stay visible, and unsafe production configuration fails loudly instead of running.
+- **Consequences:** Tests must pin `config.settings.test` with `--ds`, because the development container sets `DJANGO_SETTINGS_MODULE`. This was found and fixed during Phase 1.
+
+### ADR-022: Security headers through a small middleware
+
+- **Status:** Approved 2026-12-15, subject to continuous security testing: the header tests in `apps/core/tests/test_security.py` must stay in the test suite and pass
+- **Context:** Django 5.2 has no built-in Content Security Policy.
+- **Decision:** A twenty-line middleware in `core` adds the policy and a Permissions-Policy, defined in settings. The policy allows only same-origin scripts, styles, fonts and images, with no inline scripts.
+- **Alternatives considered:** The django-csp package.
+- **Rationale:** No dependency for a fixed policy without per-request nonces.
+- **Consequences:** Reconsider when moving to a Django version with built-in support, or if nonces become necessary.
+
+### ADR-023: `pages` module for public pages
+
+- **Status:** Approved 2026-12-15
+- **Context:** The landing page is product content, while `core` must stay small and free of product rules.
+- **Decision:** Add a `pages` module for public informational pages. `core` keeps shared infrastructure: middleware, health checks and error handling.
+- **Alternatives considered:** Placing the landing page in `core`.
+- **Rationale:** Keeps `core` free of content.
+- **Consequences:** ARCHITECTURE.md lists the module.
+
+### ADR-024: Restricted database role for the application
+
+- **Status:** Approved 2026-12-15
+- **Context:** The application should not connect as a database superuser.
+- **Decision:** The database container creates a separate application role that owns the application database but is not a superuser and cannot create roles. Only the database container and backup scripts receive administrator credentials.
+- **Alternatives considered:** Connecting as the default superuser.
+- **Rationale:** Limits the damage of a compromised application or a mistaken query.
+- **Consequences:** Locally, the role has `CREATEDB` so tests can create their database. Production roles must not have it. CI uses a superuser because service containers cannot run initialisation scripts.
 
 ## Provisional policy values
 
@@ -275,6 +330,9 @@ These values were proposed during planning and have not been approved. Each must
 | DD-10 | Star ratings and personalised dashboard | Enough usage data exists after the pilot |
 | DD-11 | Office document uploads | Pilot shows clear demand, and a safe conversion process exists |
 | DD-12 | Hosting, storage and email providers | Phase 5 planning, after price verification (RD-12) |
+| DD-13 | Vendoring HTMX | The first feature needs partial page updates; Phase 1 has none |
+| DD-14 | Production container image and WSGI server | Phase 5 planning |
+| DD-15 | HSTS preload | Phase 7, once the domain is final |
 
 ## Unresolved questions
 

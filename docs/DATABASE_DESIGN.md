@@ -44,6 +44,8 @@ Optional faculties support institutions that do not use them (FR-ACA-02). Degree
 
 ## Accounts and verification
 
+**Implemented in Phase 1:** `User` only, in migration `accounts.0001_initial`. Fields: internal ID, `public_id` (UUID), `email`, `password` (hash), `last_login`, `is_active`, `is_staff`, `is_superuser`, `date_joined`, plus Django's group and permission links. Email is unique, and a second constraint makes it unique regardless of case. Email confirmation, profiles, roles and verification are Phase 2.
+
 | Entity | Main fields | Rules |
 |---|---|---|
 | `User` | Login email, password hash, email confirmed, active | Case-insensitive unique email |

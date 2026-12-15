@@ -1,0 +1,24 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StudentHub{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% translate "StudentHub connects students with educational resources, academic opportunities and a collaborative learning community." %}{% endblock %}">
+  <meta name="theme-color" content="#111827">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body class="min-h-dvh flex flex-col">
+  <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
+  {% block header %}{% include "partials/site_header.html" %}{% endblock %}
+  <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}{% include "partials/site_footer.html" %}{% endblock %}
+</body>
+</html>

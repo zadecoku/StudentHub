@@ -1,0 +1,7 @@
+{% load i18n %}{% comment %}Error state inside a page. Parameters: title, message, retry_url (optional).{% endcomment %}
+<div class="state state-error" role="alert">
+  <span class="state-icon">{% include "icons/x-circle.svg" %}</span>
+  <h3 class="heading-md">{{ title }}</h3>
+  <p class="max-w-md text-ink-muted">{{ message }}</p>
+  {% if retry_url %}<a class="btn btn-secondary" href="{{ retry_url }}">{% translate "Try again" %}</a>{% endif %}
+</div>

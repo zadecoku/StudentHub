@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the planned system structure. The reasons behind it are in [DECISIONS.md](DECISIONS.md) and the data model is in [DATABASE_DESIGN.md](DATABASE_DESIGN.md). Nothing here is built yet.
+This document describes the system structure. Phase 1 built the foundation: `core`, `accounts` (user model only) and `pages`; the other modules are planned. The reasons behind it are in [DECISIONS.md](DECISIONS.md) and the data model is in [DATABASE_DESIGN.md](DATABASE_DESIGN.md). Nothing here is built yet.
 
 ## System overview
 
@@ -26,7 +26,8 @@ The application and worker share one codebase and image. The worker is added whe
 
 | Module | Responsibility | May depend on |
 |---|---|---|
-| `core` | Shared layout, base models, audit log, notifications | – |
+| `core` | Security headers, health checks, error handling; later the audit log and notifications | – |
+| `pages` | Public informational pages, including the landing page and the development-only design preview | `core` |
 | `academics` | Universities, faculties, programmes, subjects | `core` |
 | `accounts` | Users, profiles, roles, sessions, verification | `core`, `academics` |
 | `moderation` | Reports, decisions, sanctions, appeals, copyright claims | `core`, `accounts`, `academics` |
@@ -89,7 +90,7 @@ PostgreSQL full-text search with accent-insensitive and trigram matching. Visibi
 
 Configuration comes from environment variables. Production settings refuse to start with debug mode, default secrets or missing hosts.
 
-## Planned repository structure
+## Repository structure
 
 ```text
 StudentHub/
@@ -109,6 +110,20 @@ StudentHub/
 ```
 
 Unit and integration tests sit beside each module. Folders are created in the phase that needs them.
+
+Additional top-level items from Phase 1:
+
+| Path | Purpose |
+|---|---|
+| `assets/css/` | Stylesheet source and design tokens (built into `static/css/`) |
+| `ops/postgres/init/` | Creates the restricted application database role |
+| `ops/dev/start.sh` | Development start-up |
+| `ops/backup.sh`, `ops/restore.sh` | Local backup and restore |
+| `ops/check_translations.py` | Translation completeness check |
+| `ops/install_tailwind.sh` | Pinned, checksum-verified Tailwind installation |
+| `uv.lock` | Locked dependency versions with hashes (ADR-020) |
+
+Settings are split by environment in `config/settings/` (ADR-021); see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Growth path
 

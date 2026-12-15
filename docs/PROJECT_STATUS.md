@@ -6,11 +6,11 @@ This is the only document that records current state. Update it at the end of ev
 
 | | |
 |---|---|
-| Current phase | Phase 1: Project foundation |
-| Phase state | Approved and in progress |
-| Next step | Complete Phase 1, then stop for review |
-| Application code | None yet |
-| Commits | Phase 0 documentation commit only |
+| Current phase | Phase 1.1: UI/UX audit and visual refinement |
+| Phase state | Approved 2026-12-15; in progress |
+| Next step | Complete Phase 1.1, then stop for review |
+| Application code | Phase 1 foundation on branch `phase-1-foundation` |
+| Commits | Phase 0 on `main`; Phase 1 on `phase-1-foundation`, not merged |
 | Remote repository | None |
 | Deployments and external services | None |
 
@@ -19,7 +19,8 @@ This is the only document that records current state. Update it at the end of ev
 | Phase | State |
 |---|---|
 | 0 | Complete; approved 2026-12-15 |
-| 1 | Approved 2026-12-15; in progress |
+| 1 | Conditionally approved 2026-12-15, on the local results below; committed |
+| 1.1 | Approved 2026-12-15; in progress |
 | 2–7 | Not started |
 | 8–13 | Not started; entry conditions apply |
 
@@ -34,6 +35,24 @@ This is the only document that records current state. Update it at the end of ev
 - [x] ADR-015 and ADR-018 approved, subject to compatibility verification
 - [x] ADR-019 approved; ADR-016 and ADR-017 approved in principle, with Phase 2 review
 - [x] Unapproved policy values marked provisional (PV-01 to PV-10)
+
+## Phase 1 checks
+
+Run locally on 2026-12-15. Phase 1 remains open on two points: CI must run on GitHub (the roadmap's 10-minute CI criterion is unproven), and manual accessibility review has not been done. CI is defined in `.github/workflows/ci.yml` but has **not run on GitHub**, because no remote exists.
+
+| Check | Result |
+|---|---|
+| Unit and integration tests | 50 passed |
+| Browser and automated accessibility tests (Chromium) | 20 passed, 1 third-party deprecation warning |
+| Ruff lint and format | Passed |
+| mypy | No issues in 40 files |
+| Migrations up to date | No changes detected |
+| Translations complete | Passed |
+| pip-audit | No known vulnerabilities |
+| gitleaks (working tree and history) | No leaks |
+| actionlint | Passed |
+| Backup and restore drill | Passed with synthetic data |
+| Fresh copy starts from tracked files | Passed |
 
 ## Gate state
 
@@ -80,7 +99,11 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 | Issue | Effect | Action |
 |---|---|---|
 | `C:\` contains a separate, empty Git repository | If StudentHub's own `.git` folder is removed, Git commands here would act on `C:\` | Owner instructed that it must not be modified or deleted |
-| `gh` and `uv` are not installed | None for Phase 0 | Decide in Phase 1; neither is required yet |
+| `gh` and `uv` are not installed on the host | None; uv runs in containers | `gh` is needed only once a remote is approved |
+| CI has never run | Workflow is validated but unproven on GitHub | Run once a remote is approved |
+| Albanian copy not reviewed by a native speaker | Wording may sound unnatural | Review before the pilot |
+| No manual screen reader or real-device check | Automated checks cannot prove WCAG conformance | Manual review before the pilot |
+| HTMX not vendored; no production image | None yet | DD-13, DD-14 |
 
 ## Session log
 
@@ -88,3 +111,5 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 |---|---|
 | 2026-12-14 | Phase 0 assessment presented and conditionally approved. Branch renamed to `main`. Sixteen documents created. No code, installations or commits. |
 | 2026-12-15 | Phase 0 approved. ADR-015, ADR-018 and ADR-019 approved; ADR-016 and ADR-017 approved in principle. Provisional values registered. First local commit created. Phase 1 started. |
+| 2026-12-15 | Phase 1 implemented on `phase-1-foundation`: Docker services, settings, user model, design system, landing page, tests, CI definition, backup and restore, documentation. ADR-020 to ADR-024 proposed. All local checks pass. Not committed; awaiting review. |
+| 2026-12-15 | Phase 1 conditionally approved; ADR-020 to ADR-024 approved (ADR-022 subject to continuous security testing). Phase 1 committed on `phase-1-foundation`; not merged or pushed. Phase 1.1 added to the roadmap and approved. |

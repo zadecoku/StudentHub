@@ -78,7 +78,7 @@ Approval for one action does not extend to the next.
 - For a bug, first add a test that reproduces it.
 - Never weaken or skip a test to obtain a pass without reporting it.
 
-Commands will be added in Phase 1. None exist yet.
+Exact commands for tests, linting, type checks and scans are in [docs/TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md).
 
 ## Git
 

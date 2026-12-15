@@ -1,0 +1,12 @@
+{% load i18n %}{% comment %}
+Form field for a bound Django form field. Parameter: field.
+Connects label, help text and errors to the input for assistive technology.
+{% endcomment %}
+<div class="field">
+  <label class="label" for="{{ field.id_for_label }}">
+    {{ field.label }}{% if field.field.required %}<span class="required-mark" aria-hidden="true">*</span><span class="sr-only"> ({% translate "required" %})</span>{% endif %}
+  </label>
+  {{ field }}
+  {% if field.help_text %}<p class="help-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% for error in field.errors %}<p class="error-text" id="{{ field.auto_id }}_error_{{ forloop.counter }}">{% translate "Error:" %} {{ error }}</p>{% endfor %}
+</div>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %}
+Shared layout for error pages. The 500 page is rendered without a request,
+so this template must not depend on context processors.
+{% endcomment %}
+{% block title %}{% block error_title %}{% endblock %} · StudentHub{% endblock %}
+{% block content %}
+<section class="section" aria-labelledby="error-title">
+  <div class="container-page">
+    <div class="mx-auto max-w-xl text-center">
+      <p class="eyebrow justify-center">{% translate "Error" %} {% block error_code %}{% endblock %}</p>
+      <h1 id="error-title" class="heading-lg mt-3">{% block error_heading %}{% endblock %}</h1>
+      <p class="lead mx-auto mt-4">{% block error_message %}{% endblock %}</p>
+      <p class="mt-8"><a class="btn btn-primary" href="/">{% translate "Go to the home page" %}</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+backups
+media
+staticfiles
+static/css/app.css
+test-results
+playwright-report

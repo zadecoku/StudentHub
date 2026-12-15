@@ -1,0 +1,6 @@
+{% extends "errors/error_page.html" %}
+{% load i18n %}
+{% block error_title %}{% translate "Invalid request" %}{% endblock %}
+{% block error_code %}400{% endblock %}
+{% block error_heading %}{% translate "Invalid request" %}{% endblock %}
+{% block error_message %}{% translate "The request could not be processed." %}{% endblock %}
