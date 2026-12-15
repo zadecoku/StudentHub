@@ -2,7 +2,7 @@
 
 This guide explains how to resume work. It does not record progress; that is in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-## Resume in five steps
+## Resume in six steps
 
 1. **Read the state:** `docs/PROJECT_STATUS.md`, especially the next step, known issues and session log.
 2. **Read the rules:** `AGENTS.md`.
@@ -15,7 +15,7 @@ This guide explains how to resume work. It does not record progress; that is in 
    ```
    The first command must return the StudentHub folder. If it returns `C:/`, stop: Git is using the wrong repository. Do not modify the separate repository at `C:\`.
 5. **Confirm approval:** check that the phase you are about to work on has been explicitly approved.
-6. **Check the branch:** phase work stays on its branch. Do not merge into `main`, push or create a remote without explicit approval.
+6. **Check the branch:** phase work stays on its branch. Do not merge into `main`, push, tag or change the remote without explicit approval. The version-control rules are in `AGENTS.md`.
 
 ## Prompt for a new session
 
@@ -38,6 +38,19 @@ To authorise a phase:
 | GitHub CLI, uv | Not installed on the host; uv runs inside the containers |
 
 Everything runs in Docker. Run commands are in `README.md`; checks are in `docs/TESTING_STRATEGY.md`; backup, restore and settings are in `docs/DEPLOYMENT.md`. Copy `.env.example` to `.env` before the first start.
+
+## Publishing an approved phase
+
+Only after the owner has approved the phase and authorised publication:
+
+1. Run every check in `docs/TESTING_STRATEGY.md` and update `docs/PROJECT_STATUS.md`, including limitations.
+2. Confirm `git status --ignored` shows `.env`, backups, `evidence/` and generated files as ignored, not staged.
+3. Commit with a Conventional Commit message on the phase branch.
+4. Merge into `main` (fast-forward when possible) and add an annotated tag if the phase is a milestone.
+5. Push with `git push origin main` and `git push origin <tag>`. Never use `--force`.
+6. Check the CI run on GitHub and record its real result.
+
+The remote `origin` is the owner's private GitHub repository. Authentication uses Git Credential Manager; never paste tokens or passwords into a session or a file.
 
 ## Visual evidence
 

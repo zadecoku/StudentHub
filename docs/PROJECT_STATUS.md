@@ -74,6 +74,15 @@ Run locally on 2026-12-15. CI has still not run on GitHub. **92 automated tests 
 
 **Owner decision (2026-12-15):** below 640 px the hero preview shows two of its four decorative cards, provided no meaningful content or accessibility information is lost. The caption and all page content remain on every width.
 
+## Releases
+
+Version-control rules are in AGENTS.md (adopted 2026-12-15).
+
+| Tag | Milestone | Commit |
+|---|---|---|
+| `v0.1.0` | Phase 1: application foundation | `ef9013a` |
+| `v0.1.1` | Phase 1.1: UI/UX refinement | `55c038f` |
+
 ## Gate state
 
 | Gate | State | Waiting for |

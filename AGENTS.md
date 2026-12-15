@@ -82,10 +82,15 @@ Exact commands for tests, linting, type checks and scans are in [docs/TESTING_ST
 
 ## Git
 
-- The main branch is `main`.
-- Once the first commit exists, work on a short-lived branch per change.
-- Write commit messages that state the change and its reason.
-- Never commit `.env` files, user uploads, database dumps or credentials.
+- `main` holds only approved, tested and stable checkpoints. Nothing reaches it before its phase or subphase has been reviewed, tested and approved.
+- Do development on a descriptive branch when appropriate, for example `phase-2-accounts`.
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:` or `ci:`, then what changed and why.
+- Publish each approved phase or subphase to GitHub only after the owner explicitly authorises that publication. Development branches are not published unless the owner asks.
+- Mark significant milestones with annotated, semantic version tags such as `v0.1.0`. Check the target commit first, and never move or overwrite an existing tag.
+- Never force push, and never rewrite published history.
+- Never commit secrets, personal data, `.env` files, local configuration, user uploads, database backups or dumps, or screenshots of real people.
+- Never publish unfinished or unapproved functionality.
+- Record known limitations and unresolved requirements in `docs/PROJECT_STATUS.md` before each publication.
 
 ## Ending a session
 
