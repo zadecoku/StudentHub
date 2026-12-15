@@ -7,11 +7,11 @@ This is the only document that records current state. Update it at the end of ev
 | | |
 |---|---|
 | Current phase | Phase 1.2: GitHub publication and version control |
-| Phase state | Approved 2026-12-15; in progress |
-| Next step | Tag, integrate into `main`, publish `main` and the approved tags, verify CI; then stop for review |
-| Application code | Phases 1 and 1.1 committed on `phase-1-foundation` |
-| Commits | Phase 0, Phase 1 and Phase 1.1 |
-| Remote repository | `origin`: the owner's private GitHub repository (configured 2026-12-15); publication of `main`, `v0.1.0` and `v0.1.1` authorised |
+| Phase state | Published; CI configuration fix pushed; complete only once a successful GitHub Actions run is verified |
+| Next step | Verify the CI run for the `fix(ci)` commit; record the result; then stop for the owner's review. Phase 2 is not approved |
+| Application code | Phases 1 and 1.1 on `main` |
+| Commits | Phase 0, Phase 1, Phase 1.1, version-control rules and the CI fix, all on `main` |
+| Remote repository | `origin`: the owner's private GitHub repository. `main`, `v0.1.0` and `v0.1.1` published 2026-12-15 by normal push; `main` tracks `origin/main` |
 | Deployments and external services | None |
 
 ## Phase progress
@@ -21,7 +21,7 @@ This is the only document that records current state. Update it at the end of ev
 | 0 | Complete; approved 2026-12-15 |
 | 1 | Conditionally approved 2026-12-15, on the local results below; committed |
 | 1.1 | Complete for local development; approved 2026-12-15 |
-| 1.2 | Approved 2026-12-15; in progress |
+| 1.2 | Published 2026-12-15; awaiting a verified successful CI run |
 | 2–7 | Not started |
 | 8–13 | Not started; entry conditions apply |
 
@@ -39,7 +39,7 @@ This is the only document that records current state. Update it at the end of ev
 
 ## Phase 1 checks
 
-Run locally on 2026-12-15. Phase 1 remains open on two points: CI must run on GitHub (the roadmap's 10-minute CI criterion is unproven), and manual accessibility review has not been done. CI is defined in `.github/workflows/ci.yml` but has **not run on GitHub**, because no remote exists.
+Run locally on 2026-12-15. Phase 1 remains open on two points: CI must run on GitHub (the roadmap's 10-minute CI criterion is unproven), and manual accessibility review has not been done. CI is defined in `.github/workflows/ci.yml`; its GitHub history is under "Continuous integration on GitHub" below.
 
 | Check | Result |
 |---|---|
@@ -70,7 +70,7 @@ Run locally on 2026-12-15. CI has still not run on GitHub. **92 automated tests 
 | Ruff, mypy, migrations, translations, pip-audit, gitleaks | Passed |
 | Stylesheet and script size | 32.9 KB CSS (7.5 KB gzipped), 2.8 KB JavaScript; no new dependencies |
 
-**Still open:** GitHub CI execution, screen reader testing (no screen reader in this environment; only the accessibility tree was inspected), real-device testing, cross-browser testing (Firefox and WebKit), native-speaker review of the Albanian copy, and and Firefox and WebKit testing remain open as listed. The owner gave final visual approval on 2026-12-15. These results do not establish WCAG conformance.
+**Still open:** a successful GitHub CI run, screen reader testing (no screen reader in this environment; only the accessibility tree was inspected), real-device testing, cross-browser testing (Firefox and WebKit) and native-speaker review of the Albanian copy. The owner gave final visual approval on 2026-12-15. These results do not establish WCAG conformance.
 
 **Owner decision (2026-12-15):** below 640 px the hero preview shows two of its four decorative cards, provided no meaningful content or accessibility information is lost. The caption and all page content remain on every width.
 
@@ -82,6 +82,14 @@ Version-control rules are in AGENTS.md (adopted 2026-12-15).
 |---|---|---|
 | `v0.1.0` | Phase 1: application foundation | `f2e5da0` |
 | `v0.1.1` | Phase 1.1: UI/UX refinement | `63686f6` |
+
+## Publication and continuous integration on GitHub
+
+- **Published 2026-12-15:** `main`, `v0.1.0` and `v0.1.1` to the owner's private repository, by normal push. No development branch was published.
+- **Email privacy:** GitHub refused the first push because commits carried a private email address. With the owner's approval, the then-unpublished commits were rewritten to the owner's GitHub noreply address before anything was published, and both tags were recreated. This repository's Git email is set locally to that address; the global setting is unchanged.
+- **First CI run (run 49550223655): failed.** Security scans and lint, types and translations passed; Tests failed at "Build assets and translations". Cause: `manage.py compilemessages` ran without a settings module, so it fell back to development settings, which require `DJANGO_SECRET_KEY`; CI has none. Local runs passed only because `.env` supplies a development key. The unit, integration and browser tests therefore did not run on GitHub.
+- **Fix:** the Tests job sets `DJANGO_SETTINGS_MODULE: config.settings.test`, which supplies a test-only key that production refuses. No secret was added and no test or security control changed. The corrected job was reproduced locally from a clean export without `.env`: 57 unit and integration tests and 36 browser tests passed.
+- **Second CI run:** result to be recorded after verification. Phase 1.2 is not complete until it passes.
 
 ## Gate state
 
@@ -129,7 +137,7 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 |---|---|---|
 | `C:\` contains a separate, empty Git repository | If StudentHub's own `.git` folder is removed, Git commands here would act on `C:\` | Owner instructed that it must not be modified or deleted |
 | `gh` and `uv` are not installed on the host | None; uv runs in containers | `gh` is needed only once a remote is approved |
-| CI has never run | Workflow is validated but unproven on GitHub | Run once a remote is approved |
+| No successful GitHub CI run yet | The first run failed on configuration (see above); a fix is pushed | Verify the next run |
 | Albanian copy not reviewed by a native speaker | Revised in Phase 1.1 by the developer, not by a native speaker | Review before the pilot |
 | No manual screen reader or real-device check | Automated checks cannot prove WCAG conformance | Manual review before the pilot |
 | HTMX not vendored; no production image | None yet | DD-13, DD-14 |
@@ -146,3 +154,4 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 | 2026-12-15 | Phase 1.1 technical results provisionally accepted. Screenshots preserved in `evidence/phase-1.1/` (Git-ignored). Final consistency and technical review against the Phase 1 commit (now tagged `v0.1.0`) done. Awaiting final visual approval; not committed. |
 | 2026-12-15 | Phase 1.1 approved by the owner and completed for local development; timeline updated (Phase 2 shown as next, not started). Phase 1.2 (GitHub publication) approved. |
 | 2026-12-15 | Phase 1.1 committed; version-control rules adopted; tags created; `main` integrated by fast-forward. GitHub refused the first push because commits carried a private email address. With the owner's approval, the four unpublished commits were rewritten to the owner's GitHub noreply address (contents, names, dates and messages unchanged) and both tags recreated; this repository's Git email is now set locally to that address. |
+| 2026-12-15 | `main` and tags `v0.1.0` and `v0.1.1` published to GitHub. First CI run failed on a settings-module configuration error; fixed by using test settings in the Tests job, reproduced locally without `.env`. Phase 1.2 awaits a verified successful CI run. |

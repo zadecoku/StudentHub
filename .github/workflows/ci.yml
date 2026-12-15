@@ -61,6 +61,9 @@ jobs:
           --health-cmd "pg_isready -h 127.0.0.1 -U studenthub_ci -d studenthub"
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
+      # Every manage.py call in this job uses test settings, which supply a test-only
+      # secret key. Development settings require DJANGO_SECRET_KEY, which CI does not have.
+      DJANGO_SETTINGS_MODULE: config.settings.test
       POSTGRES_HOST: localhost
       POSTGRES_DB: studenthub
       POSTGRES_USER: studenthub_ci

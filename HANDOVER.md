@@ -50,7 +50,11 @@ Only after the owner has approved the phase and authorised publication:
 5. Push with `git push origin main` and `git push origin <tag>`. Never use `--force`.
 6. Check the CI run on GitHub and record its real result.
 
-The remote `origin` is the owner's private GitHub repository. Authentication uses Git Credential Manager; never paste tokens or passwords into a session or a file.
+The remote `origin` is the owner's private GitHub repository (`main` and the version tags; development branches stay local). Authentication uses Git Credential Manager; never paste tokens or passwords into a session or a file.
+
+This repository's Git email is set locally to the owner's GitHub noreply address, because GitHub refuses pushes that would publish a private address. Check it with `git config --local user.email` before committing. Do not change the global Git configuration.
+
+CI runs on every push to `main` and on pull requests. Every job that calls `manage.py` must use `config.settings.test`: CI has no `DJANGO_SECRET_KEY`, by design, and development settings require one. Never add a real secret to the workflow to make a run pass.
 
 ## Visual evidence
 
