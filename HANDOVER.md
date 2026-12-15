@@ -2,6 +2,16 @@
 
 This guide explains how to resume work. It does not record progress; that is in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
+## Latest checkpoint
+
+Authoritative state is in `docs/PROJECT_STATUS.md`. As of 2026-12-15:
+
+- `main` on GitHub ends with the commit `docs: complete Phase 1.2 GitHub publication milestone`.
+- Tags: `v0.1.0` (Phase 1) and `v0.1.1` (Phase 1.1).
+- Last milestone CI run: 49551580102, all jobs passed, 93 automated tests.
+- Phases 0, 1, 1.1 and 1.2 are complete.
+- **Next development target:** Phase 2, authentication and academic structure (`docs/ROADMAP.md`). It is **not yet approved**. When approved, start with the deferred privacy, security and data-model review of ADR-016 and ADR-017, on a branch such as `phase-2-accounts`.
+
 ## Resume in six steps
 
 1. **Read the state:** `docs/PROJECT_STATUS.md`, especially the next step, known issues and session log.
