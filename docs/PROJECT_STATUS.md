@@ -11,7 +11,7 @@ This is the only document that records current state. Update it at the end of ev
 | Next step | Tag, integrate into `main`, publish `main` and the approved tags, verify CI; then stop for review |
 | Application code | Phases 1 and 1.1 committed on `phase-1-foundation` |
 | Commits | Phase 0, Phase 1 and Phase 1.1 |
-| Remote repository | Not yet configured; publication to the owner's private GitHub repository approved 2026-12-15 |
+| Remote repository | `origin`: the owner's private GitHub repository (configured 2026-12-15); publication of `main`, `v0.1.0` and `v0.1.1` authorised |
 | Deployments and external services | None |
 
 ## Phase progress
@@ -80,8 +80,8 @@ Version-control rules are in AGENTS.md (adopted 2026-12-15).
 
 | Tag | Milestone | Commit |
 |---|---|---|
-| `v0.1.0` | Phase 1: application foundation | `ef9013a` |
-| `v0.1.1` | Phase 1.1: UI/UX refinement | `55c038f` |
+| `v0.1.0` | Phase 1: application foundation | `f2e5da0` |
+| `v0.1.1` | Phase 1.1: UI/UX refinement | `63686f6` |
 
 ## Gate state
 
@@ -143,5 +143,6 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 | 2026-12-15 | Phase 1 implemented on `phase-1-foundation`: Docker services, settings, user model, design system, landing page, tests, CI definition, backup and restore, documentation. ADR-020 to ADR-024 proposed. All local checks pass. Not committed; awaiting review. |
 | 2026-12-15 | Phase 1 conditionally approved; ADR-020 to ADR-024 approved (ADR-022 subject to continuous security testing). Phase 1 committed on `phase-1-foundation`; not merged or pushed. Phase 1.1 added to the roadmap and approved. |
 | 2026-12-15 | Phase 1.1 implemented: conceptual hero preview, active-section navigation, redesigned sections, timeline matching this document, footer, Albanian language review, responsive and accessibility checks. No schema, security or dependency changes. Not committed; awaiting review. |
-| 2026-12-15 | Phase 1.1 technical results provisionally accepted. Screenshots preserved in `evidence/phase-1.1/` (Git-ignored). Final consistency and technical review against `ef9013a` done. Awaiting final visual approval; not committed. |
+| 2026-12-15 | Phase 1.1 technical results provisionally accepted. Screenshots preserved in `evidence/phase-1.1/` (Git-ignored). Final consistency and technical review against the Phase 1 commit (now tagged `v0.1.0`) done. Awaiting final visual approval; not committed. |
 | 2026-12-15 | Phase 1.1 approved by the owner and completed for local development; timeline updated (Phase 2 shown as next, not started). Phase 1.2 (GitHub publication) approved. |
+| 2026-12-15 | Phase 1.1 committed; version-control rules adopted; tags created; `main` integrated by fast-forward. GitHub refused the first push because commits carried a private email address. With the owner's approval, the four unpublished commits were rewritten to the owner's GitHub noreply address (contents, names, dates and messages unchanged) and both tags recreated; this repository's Git email is now set locally to that address. |
