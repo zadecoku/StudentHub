@@ -6,12 +6,12 @@ This is the only document that records current state. Update it at the end of ev
 
 | | |
 |---|---|
-| Current phase | Phase 1.1: UI/UX audit and visual refinement |
+| Current phase | Phase 1.2: GitHub publication and version control |
 | Phase state | Approved 2026-12-15; in progress |
-| Next step | Complete Phase 1.1, then stop for review |
-| Application code | Phase 1 foundation on branch `phase-1-foundation` |
-| Commits | Phase 0 on `main`; Phase 1 on `phase-1-foundation`, not merged |
-| Remote repository | None |
+| Next step | Tag, integrate into `main`, publish `main` and the approved tags, verify CI; then stop for review |
+| Application code | Phases 1 and 1.1 committed on `phase-1-foundation` |
+| Commits | Phase 0, Phase 1 and Phase 1.1 |
+| Remote repository | Not yet configured; publication to the owner's private GitHub repository approved 2026-12-15 |
 | Deployments and external services | None |
 
 ## Phase progress
@@ -20,7 +20,8 @@ This is the only document that records current state. Update it at the end of ev
 |---|---|
 | 0 | Complete; approved 2026-12-15 |
 | 1 | Conditionally approved 2026-12-15, on the local results below; committed |
-| 1.1 | Approved 2026-12-15; in progress |
+| 1.1 | Complete for local development; approved 2026-12-15 |
+| 1.2 | Approved 2026-12-15; in progress |
 | 2–7 | Not started |
 | 8–13 | Not started; entry conditions apply |
 
@@ -53,6 +54,25 @@ Run locally on 2026-12-15. Phase 1 remains open on two points: CI must run on Gi
 | actionlint | Passed |
 | Backup and restore drill | Passed with synthetic data |
 | Fresh copy starts from tracked files | Passed |
+
+## Phase 1.1 checks
+
+Run locally on 2026-12-15. CI has still not run on GitHub. **92 automated tests passed in total** (56 unit and integration, 36 browser) at the visual review. After the owner's approval, the landing-page timeline was updated to show Phase 1.1 as complete and Phase 2 as next but not started; with its new test, **93 tests passed** (57 and 36). Screenshots at every reviewed width are in `evidence/phase-1.1/`, which is excluded from Git.
+
+| Check | Result |
+|---|---|
+| Unit and integration tests | 56 passed |
+| Browser and automated accessibility tests (Chromium) | 36 passed, 1 third-party deprecation warning |
+| Widths checked by test and screenshot | 320, 375, 390, 768, 1024, 1440, 1920 px: no horizontal overflow |
+| Keyboard checks (completed) | Tab order walked in Chromium at 1440 and 390 px and reviewed by the developer: logical order, skip link first, visible focus on every element, collapsed menu links skipped on mobile; plus automated keyboard, skip-link and focus tests |
+| Text spacing (WCAG 1.4.12) | No overflow at 320 and 1440 px |
+| Contrast of new colour pairs | All pass AA; lowest 5.21:1 (DESIGN_SYSTEM.md) |
+| Ruff, mypy, migrations, translations, pip-audit, gitleaks | Passed |
+| Stylesheet and script size | 32.9 KB CSS (7.5 KB gzipped), 2.8 KB JavaScript; no new dependencies |
+
+**Still open:** GitHub CI execution, screen reader testing (no screen reader in this environment; only the accessibility tree was inspected), real-device testing, cross-browser testing (Firefox and WebKit), native-speaker review of the Albanian copy, and and Firefox and WebKit testing remain open as listed. The owner gave final visual approval on 2026-12-15. These results do not establish WCAG conformance.
+
+**Owner decision (2026-12-15):** below 640 px the hero preview shows two of its four decorative cards, provided no meaningful content or accessibility information is lost. The caption and all page content remain on every width.
 
 ## Gate state
 
@@ -101,7 +121,7 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 | `C:\` contains a separate, empty Git repository | If StudentHub's own `.git` folder is removed, Git commands here would act on `C:\` | Owner instructed that it must not be modified or deleted |
 | `gh` and `uv` are not installed on the host | None; uv runs in containers | `gh` is needed only once a remote is approved |
 | CI has never run | Workflow is validated but unproven on GitHub | Run once a remote is approved |
-| Albanian copy not reviewed by a native speaker | Wording may sound unnatural | Review before the pilot |
+| Albanian copy not reviewed by a native speaker | Revised in Phase 1.1 by the developer, not by a native speaker | Review before the pilot |
 | No manual screen reader or real-device check | Automated checks cannot prove WCAG conformance | Manual review before the pilot |
 | HTMX not vendored; no production image | None yet | DD-13, DD-14 |
 
@@ -113,3 +133,6 @@ Gates are defined in [ROADMAP.md](ROADMAP.md).
 | 2026-12-15 | Phase 0 approved. ADR-015, ADR-018 and ADR-019 approved; ADR-016 and ADR-017 approved in principle. Provisional values registered. First local commit created. Phase 1 started. |
 | 2026-12-15 | Phase 1 implemented on `phase-1-foundation`: Docker services, settings, user model, design system, landing page, tests, CI definition, backup and restore, documentation. ADR-020 to ADR-024 proposed. All local checks pass. Not committed; awaiting review. |
 | 2026-12-15 | Phase 1 conditionally approved; ADR-020 to ADR-024 approved (ADR-022 subject to continuous security testing). Phase 1 committed on `phase-1-foundation`; not merged or pushed. Phase 1.1 added to the roadmap and approved. |
+| 2026-12-15 | Phase 1.1 implemented: conceptual hero preview, active-section navigation, redesigned sections, timeline matching this document, footer, Albanian language review, responsive and accessibility checks. No schema, security or dependency changes. Not committed; awaiting review. |
+| 2026-12-15 | Phase 1.1 technical results provisionally accepted. Screenshots preserved in `evidence/phase-1.1/` (Git-ignored). Final consistency and technical review against `ef9013a` done. Awaiting final visual approval; not committed. |
+| 2026-12-15 | Phase 1.1 approved by the owner and completed for local development; timeline updated (Phase 2 shown as next, not started). Phase 1.2 (GitHub publication) approved. |

@@ -11,7 +11,8 @@ There is no fixed launch date. Progress is measured by accepted deliverables. Ea
 | 0 | Planning and requirements | – | – |
 | 1 | Project foundation | 40–60 | Phase 0 |
 | 1.1 | UI/UX audit and visual refinement | Not estimated | Phase 1 |
-| 2 | Authentication and academic structure | 50–80 | Phase 1.1 |
+| 1.2 | GitHub publication and version control | Not estimated | Phase 1.1 |
+| 2 | Authentication and academic structure | 50–80 | Phase 1.2 |
 | 3 | Opportunities and moderation | 70–110 | Phase 2 |
 | 4 | Academic resource library | 90–130 | Phase 3 |
 | 5 | Security hardening and closed pilot | 50–80 | Phase 4 |
@@ -64,6 +65,17 @@ Added by the owner on 2026-12-15, after Phase 1.
   - No automated WCAG AA violations; keyboard and reduced-motion behaviour verified.
   - Roadmap section matches PROJECT_STATUS.md.
   - All interface text translated, with a reviewed Albanian catalogue.
+
+### Phase 1.2: GitHub publication and version control
+
+Added by the owner on 2026-12-15.
+
+- **Objective:** Publish the approved foundation to the owner's private GitHub repository, with tags and permanent version-control rules.
+- **Technical tasks:** Version-control rules in AGENTS.md; annotated tags `v0.1.0` (Phase 1) and `v0.1.1` (Phase 1.1); integrate into `main`; publish `main` and the tags; verify the first CI run.
+- **Constraints:** No new functionality, schema changes, deployment, paid resources or visibility changes. No force push. Development branches are not published.
+- **Acceptance criteria:**
+  - `main` and both tags are on GitHub, and `main` tracks `origin/main`.
+  - The first CI run's actual result is recorded, without weakening any check.
 
 ### Phase 2: Authentication and academic structure
 

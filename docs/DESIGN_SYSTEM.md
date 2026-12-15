@@ -60,6 +60,15 @@ Ratios are calculated with the WCAG formula. Translucent backgrounds are measure
 | Focus ring, light (non-text) | `#4F46E5` on `#FFFFFF` | 6.29 |
 | Focus ring, dark (non-text) | `#818CF8` on `#111827` | 5.95 |
 | Input border (non-text) | `#6B7280` on `#FFFFFF` | 4.83 |
+| Active navigation link | `#4338CA` on `#EEF2FF` | 7.07 |
+| Development notice status | `#3730A3` on `#EEF2FF` | 8.88 |
+| Preview secondary text | `#4B5563` on `#FFFFFF` | 7.56 |
+| Preview chip, lavender tile | `#3730A3` on `#E0E7FF` | 8.06 |
+| Calendar day / marked day | `#374151` on `#F3F4F6` / `#FFFFFF` on `#4F46E5` | 9.37 / 6.29 |
+| Preview caption, footer text, planned step | `#D1D5DB` on `#111827` | 12.04 |
+| Completed step | `#6EE7B7` on `#111827` | 11.64 |
+| Completed marker icon | `#111827` on `#10B981` | 6.99 |
+| Pillar numbers (indigo, lavender, emerald) | `#4338CA`, `#3730A3`, `#047857` on `#FFFFFF` | 7.90, 9.93, 5.48 |
 
 **Rule:** on dark surfaces, add the `on-dark` class. It switches the focus ring to Lavender, because Indigo on Dark Navy is only 2.82:1.
 
@@ -78,7 +87,7 @@ Ratios are calculated with the WCAG formula. Translucent backgrounds are measure
 | `heading-xl` | Page hero, one per page |
 | `heading-lg` | Section titles |
 | `heading-md` | Card and component titles |
-| `lead` | Introductory paragraphs, limited to about 40 characters wide |
+| `lead` | Introductory paragraphs, at most 40rem wide |
 | `eyebrow` | Short uppercase label above a heading |
 
 ## Layout
@@ -94,7 +103,7 @@ Ratios are calculated with the WCAG formula. Translucent backgrounds are measure
 | Component | How to use | Notes |
 |---|---|---|
 | Button | `btn` plus `btn-primary`, `btn-secondary` or `btn-ghost`; `btn-lg` for larger | At least 44 px high; icons are sized automatically; one primary action per area |
-| Navigation | `partials/site_header.html` | Menu toggle on small screens; links stay visible without JavaScript; Escape closes and returns focus |
+| Navigation | `partials/site_header.html`; add `data-section-link` to in-page links | Menu toggle on small screens; links stay visible without JavaScript; Escape, a link or a click outside closes it. The link of the section in view gets `aria-current="location"`, shown by colour plus an underline (desktop) or side bar (mobile) |
 | Card | `card`; add `card-interactive` only when the card is clickable | Use `icon-tile` for a leading icon |
 | Badge | `badge` plus `badge-brand`, `badge-success`, `badge-neutral` or `badge-warning` | Always includes text; colour is never the only signal |
 | Alert | `components/alert.html` with `tone`, `title` and `message` | Set `live` only when the alert appears after a user action |
@@ -102,7 +111,13 @@ Ratios are calculated with the WCAG formula. Translucent backgrounds are measure
 | Loading | `components/loading.html`; `skeleton` for placeholders | Announced through `role="status"`; animation slows when reduced motion is preferred |
 | Empty state | `components/empty_state.html` | Explains why it is empty and, if possible, what to do next |
 | Error state | `components/error_state.html` | Optional retry link; announced as an alert |
-| Footer | `partials/site_footer.html` | Brand, mission, navigation and development status |
+| Footer | `partials/site_footer.html` | Brand, tagline, mission, in-page navigation and development status. Never add contacts, social accounts or registration details until they exist |
+| Conceptual preview | `preview`, `preview-frame`, `preview-card` (landing hero) | A `figure` whose cards are `aria-hidden`; the visible `figcaption` must say it is an illustration and that the features are not available. Shows no people, counts, partners or real dates. Below 640 px it shows two cards, approved by the owner on 2026-12-15 on condition that no meaningful content or accessibility information is lost; the caption is always shown |
+| Pillars | `pillars` and `pillar` with `pillar-indigo`, `pillar-lavender` or `pillar-emerald` | One connected panel for a short set of ideas, not separate cards; not clickable, so no hover effect |
+| Development notice | `notice` | Welcoming status message that still states plainly what cannot be used yet |
+| Compact list | `later-list` and `later-item` | Secondary items, so they do not repeat the card grid |
+| Principles list | `principles` and `principle` | Icon, heading and text rows separated by rules |
+| Timeline | `timeline`, `timeline-step` with `timeline-done`, `timeline-current`, `timeline-next` or `timeline-planned` | Ordered list; each state is written as text; a step in progress has `aria-current="step"`; `next` marks the following step when it has not started. States must match PROJECT_STATUS.md; no percentages |
 
 ## Accessibility rules
 
@@ -120,6 +135,18 @@ These rules apply to every page. Automated checks cannot confirm all of them, so
 ## Content tone
 
 Albanian copy is direct and friendly, using the informal *ti* with students. Planned features are always labelled as planned. Never invent numbers, partners, testimonials or availability.
+
+Titles and headings use sentence case, as is normal in Albanian ("Biblioteka akademike", not "Biblioteka Akademike"). Use these terms consistently:
+
+| Concept | Term |
+|---|---|
+| Competitions | konkurse |
+| Human moderation | moderim njerëzor |
+| In progress / planned / completed | Në vazhdim / Në plan / Përfunduar |
+| Tracking | gjurmim |
+| Pilot | faza pilot |
+
+The motto *Nga studentët, për studentët.* and the tagline *Connect. Learn. Grow.* are brand text and are not translated; the tagline is marked `lang="en"`.
 
 ## Not yet included
 

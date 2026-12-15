@@ -31,3 +31,6 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local visual evidence for phase reviews (screenshots); kept out of Git for size
+/evidence/

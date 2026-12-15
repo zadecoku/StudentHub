@@ -39,12 +39,17 @@ To authorise a phase:
 
 Everything runs in Docker. Run commands are in `README.md`; checks are in `docs/TESTING_STRATEGY.md`; backup, restore and settings are in `docs/DEPLOYMENT.md`. Copy `.env.example` to `.env` before the first start.
 
+## Visual evidence
+
+Screenshots from phase reviews are kept in `evidence/<phase>/`, for example `evidence/phase-1.1/`. The folder is excluded from Git to keep the repository small, so it exists only on the machine where it was made; copy it elsewhere if it must be kept. File names state the viewport width and what is shown, for example `mobile-390-navigation-open.png`.
+
 ## Closing a session
 
 - [ ] Work is saved, and unfinished parts are described
 - [ ] Checks were run, and their real results reported
 - [ ] `docs/PROJECT_STATUS.md` has the new state, next step and a session log entry
 - [ ] New decisions and questions are in `docs/DECISIONS.md`
+- [ ] If a phase was completed, the landing-page timeline (`ROADMAP_STEPS` in `apps/pages/content.py`) and its test match `docs/PROJECT_STATUS.md`
 - [ ] `git status` contains no unexpected files
 - [ ] Nothing was pushed without approval
 

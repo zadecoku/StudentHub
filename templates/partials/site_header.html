@@ -1,9 +1,9 @@
 {% load i18n %}
-<header class="site-header">
-  <div class="container-page flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 py-2">
-    <a href="{% url 'pages:landing' %}" class="flex items-center gap-2.5 rounded-lg text-ink no-underline" aria-label="{% translate "StudentHub home page" %}">
+<header class="site-header" data-site-header>
+  <div class="container-page flex min-h-16 flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 py-2">
+    <a href="{% url 'pages:landing' %}" class="brand-link" aria-label="{% translate "StudentHub home page" %}">
       <span class="block size-9">{% include "icons/logo.svg" %}</span>
-      <span class="font-display text-xl font-extrabold tracking-tight">StudentHub</span>
+      <span class="font-display text-lg font-extrabold tracking-tight sm:text-xl">StudentHub</span>
     </a>
     <button type="button" class="nav-toggle ms-auto md:hidden" data-nav-toggle aria-controls="site-nav-menu" aria-expanded="false" hidden>
       <span class="icon-open">{% include "icons/menu.svg" %}</span>
@@ -11,12 +11,12 @@
       {% translate "Menu" %}
     </button>
     <nav aria-label="{% translate "Main navigation" %}" class="max-md:w-full md:ms-auto">
-      <ul id="site-nav-menu" class="site-nav-menu flex gap-1 max-md:flex-col max-md:border-t max-md:border-line max-md:py-2 md:items-center">
-        <li><a class="nav-link" href="{% url 'pages:landing' %}#platforma">{% translate "Platform" %}</a></li>
-        <li><a class="nav-link" href="{% url 'pages:landing' %}#vecorite">{% translate "Features" %}</a></li>
-        <li><a class="nav-link" href="{% url 'pages:landing' %}#misioni">{% translate "Mission" %}</a></li>
-        <li><a class="nav-link" href="{% url 'pages:landing' %}#ecuria">{% translate "Progress" %}</a></li>
-        <li class="max-md:px-3 max-md:pt-2 md:ms-3">
+      <ul id="site-nav-menu" class="site-nav-menu flex gap-1 max-md:flex-col max-md:border-t max-md:border-line max-md:py-3 md:items-center">
+        <li><a class="nav-link" data-section-link href="{% url 'pages:landing' %}#platforma">{% translate "Platform" %}</a></li>
+        <li><a class="nav-link" data-section-link href="{% url 'pages:landing' %}#vecorite">{% translate "Features" %}</a></li>
+        <li><a class="nav-link" data-section-link href="{% url 'pages:landing' %}#misioni">{% translate "Mission" %}</a></li>
+        <li><a class="nav-link" data-section-link href="{% url 'pages:landing' %}#ecuria">{% translate "Progress" %}</a></li>
+        <li class="max-md:px-3 max-md:pt-3 md:ms-3">
           <span class="badge badge-warning">{% include "icons/clock.svg" %}{% translate "In development" %}</span>
         </li>
       </ul>

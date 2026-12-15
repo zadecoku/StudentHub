@@ -11,6 +11,8 @@ pytestmark = pytest.mark.e2e
 
 MOBILE: ViewportSize = {"width": 375, "height": 812}
 DESKTOP: ViewportSize = {"width": 1280, "height": 900}
+# Widths reviewed in Phase 1.1.
+REVIEW_WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920]
 WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
@@ -45,7 +47,7 @@ def test_no_cookies_are_set(page: Page, live_server):
     assert page.context.cookies() == []
 
 
-@pytest.mark.parametrize("width", [320, 375, 768, 1024, 1440])
+@pytest.mark.parametrize("width", REVIEW_WIDTHS)
 def test_no_horizontal_scrolling(page: Page, live_server, width: int):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(live_server.url)
@@ -143,7 +145,11 @@ def test_every_interactive_element_is_reachable_by_keyboard(page: Page, live_ser
     assert len(seen) >= expected
 
 
-@pytest.mark.parametrize("viewport", [MOBILE, DESKTOP], ids=["mobile", "desktop"])
+@pytest.mark.parametrize(
+    "viewport",
+    [{"width": 320, "height": 800}, MOBILE, DESKTOP, {"width": 1920, "height": 1080}],
+    ids=["320", "mobile", "desktop", "1920"],
+)
 def test_automated_accessibility_scan(page: Page, live_server, viewport: ViewportSize):
     page.set_viewport_size(viewport)
     page.goto(live_server.url)
@@ -162,3 +168,103 @@ def test_design_preview_accessibility(page: Page, live_server):
     page.goto(f"{live_server.url}/design/")
     results = Axe().run(page, options={"runOnly": {"type": "tag", "values": WCAG_TAGS}})
     assert results.violations_count == 0, results.generate_report()
+
+
+def test_active_section_is_marked_in_navigation(page: Page, live_server):
+    page.set_viewport_size(DESKTOP)
+    page.goto(live_server.url)
+    nav = page.get_by_role("navigation", name="Navigimi kryesor")
+    page.evaluate("document.getElementById('misioni').scrollIntoView()")
+    expect(nav.get_by_role("link", name="Misioni")).to_have_attribute("aria-current", "location")
+    expect(nav.locator("[aria-current]")).to_have_count(1)
+
+    page.evaluate("document.getElementById('ecuria').scrollIntoView()")
+    expect(nav.get_by_role("link", name="Ecuria")).to_have_attribute("aria-current", "location")
+    expect(nav.get_by_role("link", name="Misioni")).not_to_have_attribute(
+        "aria-current", "location"
+    )
+
+
+@pytest.mark.parametrize("viewport", [MOBILE, DESKTOP], ids=["mobile", "desktop"])
+def test_section_heading_is_not_hidden_under_sticky_header(
+    page: Page, live_server, viewport: ViewportSize
+):
+    page.set_viewport_size(viewport)
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(f"{live_server.url}/#misioni")
+    header_bottom = page.locator("header.site-header").evaluate(
+        "e => e.getBoundingClientRect().bottom"
+    )
+    eyebrow_top = page.locator("#misioni .eyebrow").evaluate("e => e.getBoundingClientRect().top")
+    assert eyebrow_top >= header_bottom, (eyebrow_top, header_bottom)
+
+
+def test_smooth_scrolling_respects_reduced_motion(page: Page, live_server):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(live_server.url)
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
+    page.emulate_media(reduced_motion="no-preference")
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "smooth"
+
+
+def test_mobile_navigation_closes_on_outside_click(page: Page, live_server):
+    page.set_viewport_size(MOBILE)
+    page.goto(live_server.url)
+    toggle = page.get_by_role("button", name="Menyja")
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-expanded", "true")
+    page.mouse.click(MOBILE["width"] // 2, MOBILE["height"] - 40)
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+
+
+@pytest.mark.parametrize("width", [320, 390])
+def test_header_fits_on_one_row_on_small_phones(page: Page, live_server, width: int):
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(live_server.url)
+    height = page.locator("header.site-header").evaluate("e => e.getBoundingClientRect().height")
+    assert height <= 72, f"header is {height}px tall at {width}px"
+
+
+def test_touch_targets_are_at_least_44px_on_mobile(page: Page, live_server):
+    page.set_viewport_size(MOBILE)
+    page.goto(live_server.url)
+    page.get_by_role("button", name="Menyja").click()
+    small = page.evaluate(
+        """() => Array.from(document.querySelectorAll('a[href], button'))
+            .filter(e => e.offsetParent !== null && !e.classList.contains('skip-link'))
+            .map(e => [e.textContent.trim(), e.getBoundingClientRect().height])
+            .filter(([, h]) => h < 44)"""
+    )
+    assert small == []
+
+
+@pytest.mark.parametrize("viewport", [MOBILE, DESKTOP], ids=["mobile", "desktop"])
+def test_platform_preview_is_visible_and_captioned(page: Page, live_server, viewport):
+    page.set_viewport_size(viewport)
+    page.goto(live_server.url)
+    preview = page.get_by_test_id("platform-preview")
+    expect(preview).to_be_visible()
+    expect(preview.locator("figcaption")).to_have_text(
+        "Ilustrim konceptual. Këto veçori nuk janë ende të disponueshme."
+    )
+
+
+@pytest.mark.parametrize("width", [320, 1440])
+def test_text_spacing_override_causes_no_overflow(browser, live_server, width: int):
+    """WCAG 1.4.12: content adapts to increased line, letter, word and paragraph spacing.
+
+    User style sheets are not subject to the page's content security policy, so this
+    context bypasses it to inject the override, as a user's extension would.
+    """
+    context = browser.new_context(viewport={"width": width, "height": 900}, bypass_csp=True)
+    page = context.new_page()
+    page.goto(live_server.url)
+    page.add_style_tag(
+        content="* { line-height: 1.5 !important; letter-spacing: 0.12em !important;"
+        " word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }"
+    )
+    overflow = page.evaluate(
+        "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+    )
+    context.close()
+    assert overflow <= 0, f"{overflow}px horizontal overflow at {width}px"
